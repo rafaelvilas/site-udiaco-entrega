@@ -32,7 +32,7 @@ O aplicativo pode estar em inglês. **Nova sessão** é **New session**, e **Per
 
 **O que esperar:** a página aberta no trecho, com o antes e o depois. Se a frase aparece em mais de um lugar, o Claude avisa.
 
-A política de privacidade só muda com texto aprovado pelo jurídico.
+A política de privacidade só muda com um texto que você leu e aprovou.
 
 ## Trocar uma foto
 

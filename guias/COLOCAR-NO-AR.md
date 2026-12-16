@@ -480,7 +480,7 @@ assunto. Em troca, há mais uma coisa para cuidar. Espere o site estar estável 
 
 **Na Vercel, não há formulário:** falta lá o programa que recebe o arquivo, e a publicação para, com aviso, se alguém ligar. O currículo continua por e-mail.
 
-**Antes, nas outras duas opções:** o jurídico aprova o texto de privacidade sobre currículo, e ele entra na página. O formulário pede que a pessoa diga que leu.
+**Antes, nas outras duas opções:** o responsável pelo site aprova o texto de privacidade sobre currículo, e ele entra na página. O formulário pede que a pessoa diga que leu.
 
 **No repositório fechado, antes de ligar:** peça ao Claude "Troque os limites de envio e o nome do campo de controle do currículo." Os que vieram são um modelo. Os limites estão em
 `hospedagem/curriculo/regras.json`. O nome do campo tem de ser o mesmo em `hospedagem/curriculo/`, `moldes/partes/candidatura-por-formulario.html` e

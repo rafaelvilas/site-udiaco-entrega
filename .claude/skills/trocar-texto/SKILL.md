@@ -24,5 +24,5 @@ description: Troca frases, títulos, botões e textos das páginas do site, do m
   existem. `descricao-ao-compartilhar` é a do cartão do WhatsApp. Não aparecem na página: conte isso.
 - **Menu e rodapé:** em `conteudo/menu.json`, mude só o `texto` do item. O `id` e o `endereco` ficam.
 - **A obra por dentro:** as paradas e as peças estão em `conteudo/obra.json`.
-- **Política de privacidade:** é texto com efeito legal. Troque só pelo que o jurídico da empresa aprovou.
+- **Política de privacidade:** é texto com efeito legal. Mostre o texto inteiro e troque só depois de um sim claro a ele.
 - **As palavras de um produto** aparecem na página dele, na inicial e no cartão de outros: estão todas em `conteudo/produtos.json`.
