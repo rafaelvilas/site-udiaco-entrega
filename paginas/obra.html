@@ -1,0 +1,51 @@
+---
+titulo: A obra por dentro: onde cada produto entra · Udiaço
+descricao: Uma obra de três andares vista de cima e de perto: onde entram o corte e dobra, as colunas, vigas e sapatas, a malha, a tela, a treliça e os outros produtos de aço da Udiaço.
+imagem: /img/obra/obra-geral-1280.webp
+corpo: ob-pag
+cor: #0B2614
+menu: produtos
+inicio: /#inicio
+barra: não
+pagina: obra
+nome: A obra por dentro
+css: padrao, produto, obra
+js: padrao, obra
+---
+<cabeca>
+  <link rel="preload" as="image" href="/img/obra/obra-geral-1920.webp" imagesrcset="/img/obra/obra-geral-1280.webp 1280w, /img/obra/obra-geral-1920.webp 1920w" imagesizes="(max-width:767px) 100vw, 1920px" fetchpriority="high">
+</cabeca>
+<!-- O passeio. As paradas, os pontos e as fichas vêm de conteudo/obra.json; o comportamento está em publico/js/obra.js. -->
+<section class="ob-palco geral" id="palco" data-dados="/dados/obra.json" data-fotos="/img/obra/" data-carimbo="{{carimbo.obra}}" data-whatsapp="{{contatos.conversaComTexto}}" aria-label="Passeio pela obra, em cinco paradas">
+  <div class="ob-cena" id="cena">
+    <img class="ob-foto" id="foto" src="/img/obra/obra-geral-1920.webp" srcset="/img/obra/obra-geral-1280.webp 1280w, /img/obra/obra-geral-1920.webp 1920w" sizes="(max-width:767px) 100vw, 1920px" width="1920" height="1080" alt="Obra de um prédio de três andares vista de cima: a cava da fundação com estacas, tubulão e sapata, o térreo com pilares na fôrma, a laje armada, o piso do pátio com tela e o caminhão da Udiaço descarregando no portão" fetchpriority="high" decoding="async">
+    <div class="ob-pontos" id="pontos"></div>
+  </div>
+  <div class="ob-perto" id="perto"><div class="ob-perto-cena" id="pertoCena"><img id="pertoFoto" alt="" decoding="async"><div class="ob-pontos" id="pertoPontos"></div></div></div>
+  <div class="ob-veu" aria-hidden="true"></div>
+  <header class="ob-cab" id="cab">
+    <div>
+    <a class="ob-sair" id="sair" href="/#produtos">← Voltar aos produtos</a>
+    <div aria-live="polite">
+      <p class="ob-rot" id="rot">Vista de cima</p>
+      <h1 class="ob-titulo" id="titulo">Veja onde cada produto entra na sua obra</h1>
+      <p class="ob-legenda" id="legenda">Um prédio de três andares em construção. Toque num número para descer até a parada.</p>
+    </div>
+    </div>
+    <button class="ob-voltar" id="voltar" type="button" hidden>↑ A obra inteira</button>
+  </header>
+  <ol class="ob-indice" id="indice" aria-label="Paradas"></ol>
+  <p class="ob-dica" aria-hidden="true">↔ Arraste a foto para os lados</p>
+  <div class="ob-chips" id="chips" role="group" aria-label="Produtos desta parada"></div>
+  <div class="ob-setas"><button class="ob-seta" id="ant" type="button" hidden></button><button class="ob-seta" id="prox" type="button" hidden></button></div>
+  <aside class="ob-ficha" id="ficha" aria-labelledby="fichaNome" hidden></aside>
+  <nav class="ob-regua" id="regua" aria-label="Paradas do passeio"></nav>
+</section>
+
+<!-- A mesma obra em texto: para quem usa leitor de tela, para o Google e para quem está sem JavaScript. -->
+<section class="ob-lista" aria-labelledby="t-lista">
+  <h2 id="t-lista">Os {{obra.total}} produtos, parada por parada<span class="ponto">.</span></h2>
+  <p>A mesma obra, em texto. Toque num produto para ir até ele no passeio.</p>
+  <ol class="ob-paradas">{{obra.paradas}}
+  </ol>
+</section>

@@ -1,0 +1,39 @@
+# Sobe um Apache de verdade nesta máquina e prova nele o site, os endereços antigos e o receptor do currículo (ferramentas/provar-apache.mjs).
+# Roda sozinha quando muda algo que o Apache lê, e à mão pela aba Actions. Não publica nada e não usa segredo nenhum.
+name: Provar o Apache
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - hospedagem/**
+      - conteudo/enderecos-antigos.csv
+      - ferramentas/provar-apache.mjs
+      - ferramentas/lib/csp.mjs
+      - ferramentas/lib/enderecos-antigos.mjs
+      - ferramentas/lib/hospedagem*.mjs
+      - ferramentas/lib/pedido.mjs
+      - ferramentas/lib/prova-*.mjs
+      - ferramentas/lib/sftp.mjs
+      - .github/workflows/provar-apache.yml
+permissions:
+  contents: read
+jobs:
+  apache:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      # o Apache e o PHP já vêm na máquina; o servidor SSH, que recebe a publicação por SFTP, pode faltar
+      - name: Preparar a máquina
+        run: |
+          [ -x /usr/sbin/sshd ] || { sudo apt-get update -qq && sudo apt-get install -y -qq openssh-server; }
+          /usr/sbin/apache2 -v && php -v | head -1
+          php -l hospedagem/curriculo/curriculo.php
+      - name: Provar
+        run: node ferramentas/provar-apache.mjs

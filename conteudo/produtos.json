@@ -1,0 +1,425 @@
+{
+  "_leia": [
+    "Os produtos do site. Cada um vira uma página em /produtos/<id>/. A posição na lista é o número do produto.",
+    "Produto novo: copie um item parecido, troque o id (letras minúsculas sem acento, números e hífen) e os textos, e ponha as fotos em publico/img.",
+    "Tirar um produto: apague o bloco dele, do { ao }, e rode npm run montar. O programa lista cada lugar que ainda fala dele e o que fazer em cada um.",
+    "foto: o nome do arquivo em publico/img sem o tamanho. 'prod-malha' usa prod-malha-800.webp e, se existir, prod-malha-1600.webp. São a mesma foto em dois tamanhos: para trocar, use npm run preparar-foto, que grava os dois.",
+    "tituloGoogle e descricaoGoogle: o título da aba do navegador e as duas frases que o Google mostra na busca. Não aparecem na página nem no cartão do WhatsApp. Em branco, valem o nome e o resumo.",
+    "fotoRecorte: só quando a foto em pé corta mal no alto da página. '50% 90%' mostra o pé da foto; '50% 10%', o alto.",
+    "perguntas: cada uma é o nome de uma pergunta de perguntasComuns (que se muda num lugar só) ou uma própria, com pergunta e resposta.",
+    "medidas em branco: a página escreve 'Sob consulta: pergunte ao vendedor.'",
+    "como: 'sob-medida' ou 'pronta-entrega', os dois blocos do começo deste arquivo. Um produto pode ter passos próprios, ou video e videoLegenda.",
+    "O botão Ver em 3D aparece sozinho quando existem publico/video/lacos/<id>.mp4 e <id>.jpg.",
+    "desenho: o desenho técnico que se mexe. Precisa de publico/anatomia/<id>.html e <id>.js.",
+    "naInicial: a lista de produtos da página inicial. Sem ele, o produto fica fora dela. aparece: se entra; grupo: um dos gruposDaInicial; ordem: o lugar dentro do grupo; nome e foto: só quando são diferentes dos da página do produto.",
+    "soNaInicial: peças sem página própria. naObra é o ponto da página A obra por dentro que o item abre (parada/produto, como em obra.json)."
+  ],
+  "como": {
+    "sob-medida": {
+      "titulo": "Do projeto à obra",
+      "video": "passo-armacao",
+      "videoLegenda": "Vídeo real da fábrica da Udiaço, em Carapicuíba",
+      "passos": [
+        { "titulo": "Você manda o projeto", "texto": "Pelo WhatsApp, em PDF ou DWG, ou uma foto da lista de aço." },
+        {
+          "titulo": "A fábrica corta, dobra e arma",
+          "texto": "Por máquina, na medida do projeto, amarrado ou soldado. Sem sobra de aço no canteiro."
+        },
+        {
+          "titulo": "Chega com o nome da peça",
+          "texto": "Etiquetado por elemento e pavimento, com frota própria e entregas programadas por etapa da obra."
+        }
+      ]
+    },
+    "pronta-entrega": {
+      "titulo": "Do estoque à obra",
+      "video": "passo-estoque-2",
+      "videoLegenda": "Vídeo real do estoque da Udiaço",
+      "passos": [
+        { "titulo": "Você pede", "texto": "Pelo WhatsApp ou pelo telefone, em qualquer quantidade: de uma barra a uma carreta." },
+        { "titulo": "Sai do estoque", "texto": "Estoque permanente de fábrica, com preço direto e disponibilidade imediata." },
+        { "titulo": "Chega ou você retira", "texto": "Entrega programada com frota própria, ou retirada na unidade." }
+      ]
+    }
+  },
+  "perguntasComuns": {
+    "corte-e-dobra": {
+      "pergunta": "Como funciona o serviço de corte e dobra?",
+      "resposta": "Você manda o projeto estrutural (PDF ou DWG). A gente detalha, gera a lista de peças, corta e dobra em máquinas CNC e etiqueta cada peça por elemento e pavimento. O material chega organizado para montar."
+    },
+    "montam-a-armacao": {
+      "pergunta": "Vocês também montam a armação?",
+      "resposta": "Sim. A gente entrega colunas, vigas, sapatas e gaiolas de estaca já armadas, amarradas ou soldadas em máquina, prontas para descer na forma."
+    },
+    "entregas-por-etapa": {
+      "pergunta": "Posso programar entregas em datas diferentes?",
+      "resposta": "Sim, e é o mais comum nas obras maiores: o pedido fecha de uma vez e as entregas são agendadas por etapa (fundação, pilares, lajes…)."
+    },
+    "para-onde-entregam": {
+      "pergunta": "Para onde vocês entregam?",
+      "resposta": "Com frota própria, a gente atende a Grande São Paulo a partir da matriz no Rodoanel, o litoral pela unidade do Guarujá, o interior por São Carlos e o sul do Rio de Janeiro por Resende. Outras regiões, é só consultar."
+    },
+    "frete": {
+      "pergunta": "O frete é grátis?",
+      "resposta": "Para volumes altos, sim. Para cargas menores, a gente calcula pela distância e pelo peso. Retirar na unidade é sempre uma opção."
+    },
+    "pequena-quantidade": {
+      "pergunta": "Vendem para pessoa física em pequena quantidade?",
+      "resposta": "Sim, em qualquer quantidade: de uma barra a uma carreta. É só chamar no WhatsApp ou retirar na unidade."
+    }
+  },
+  "gruposDaInicial": [
+    {
+      "titulo": "Corte e dobra",
+      "tipo": "Sob medida",
+      "descricao": "Vergalhões cortados e dobrados de acordo com as peças necessárias do seu projeto, como barras em L, barras em U, barras com ganchos, barras com múltiplas dobras e estribos."
+    },
+    { "titulo": "Estruturas armadas", "tipo": "Sob medida", "descricao": "" },
+    { "titulo": "Produtos standard", "tipo": "Pronta-entrega", "descricao": "" }
+  ],
+  "soNaInicial": [
+    { "nome": "Viga", "foto": "prod-viga", "naObra": "terreo/viga", "grupo": "Estruturas armadas", "ordem": 2 },
+    { "nome": "Sapata", "foto": "prod-sapata", "naObra": "fundacao/sapata", "grupo": "Estruturas armadas", "ordem": 3 },
+    {
+      "nome": "Tela nervurada",
+      "foto": "prod-tela-nervurada",
+      "naObra": "piso/tela-nervurada",
+      "grupo": "Produtos standard",
+      "ordem": 3
+    },
+    {
+      "nome": "Espaçador treliçado",
+      "foto": "prod-trelica",
+      "naObra": "piso/espacador-trelicado",
+      "grupo": "Produtos standard",
+      "ordem": 4
+    }
+  ],
+  "produtos": [
+    {
+      "id": "corte-e-dobra",
+      "nome": "Corte e dobra",
+      "grupo": "Sob medida",
+      "foto": "operador-mep",
+      "fotoAlt": "Operador da Udiaço na máquina de corte e dobra, em Carapicuíba",
+      "resumo": "Aço cortado e dobrado conforme o projeto, com etiqueta por peça e elemento. Você recebe pronto para montar, sem sobra e sem serviço no canteiro.",
+      "tituloGoogle": "Corte e dobra de aço sob medida para a obra · Udiaço",
+      "descricaoGoogle": "Corte e dobra de aço conforme o projeto, em vergalhão NBR 7480, com etiqueta em cada peça. Chega pronto para montar, sem sobra e sem serviço no canteiro.",
+      "oque": "O vergalhão chega cortado e dobrado na medida do projeto, com etiqueta dizendo em que peça vai.",
+      "onde": "Estribos, ganchos e barras dobradas de toda a estrutura.",
+      "medidas": "Conforme o projeto estrutural (PDF ou DWG). Peças etiquetadas por elemento e pavimento.",
+      "acao": "Mandar o projeto",
+      "como": "sob-medida",
+      "video": "passo-corte-dobra",
+      "videoLegenda": "Vídeo real da fábrica da Udiaço, em Carapicuíba",
+      "passos": [
+        { "titulo": "Você manda o projeto", "texto": "Pelo WhatsApp, em PDF ou DWG, ou uma foto da lista de aço." },
+        { "titulo": "A fábrica corta e dobra", "texto": "Por máquina, na medida do projeto. Sem sobra de aço no canteiro." },
+        { "titulo": "Chega com o nome da peça", "texto": "Etiquetado por elemento e pavimento, programado por etapa da obra." }
+      ],
+      "etiqueta": [
+        { "campo": "Obra", "valor": "A sua" },
+        { "campo": "Elemento", "valor": "V12" },
+        { "campo": "Pavimento", "valor": "Térreo" },
+        { "campo": "Peça", "valor": "Estribo" }
+      ],
+      "desenho": {
+        "titulo": "Da barra reta ao estribo",
+        "texto": "A máquina corta a barra no comprimento e dobra cinco vezes, no ângulo e na medida do projeto. O desenho mostra um estribo comum, passo a passo.",
+        "proporcao": "4 / 5"
+      },
+      "galeria": [
+        { "foto": "operador-cnc", "legenda": "Operador na máquina de corte, na fábrica da matriz" },
+        { "foto": "feixes-etiquetas", "legenda": "Feixes de vergalhão reto no estoque, cada um com a etiqueta de inventário" },
+        { "foto": "carregamento", "legenda": "As peças prontas sobem no caminhão" },
+        { "foto": "caminhao-armadura", "legenda": "Armaduras no caminhão da frota própria" }
+      ],
+      "perguntas": ["corte-e-dobra", "montam-a-armacao", "entregas-por-etapa"],
+      "relacionados": ["vergalhoes", "aco-armado", "colunas"],
+      "naInicial": { "aparece": true, "grupo": "Corte e dobra", "ordem": 1, "foto": "prod-corte-dobra" }
+    },
+    {
+      "id": "aco-armado",
+      "nome": "Aço armado",
+      "grupo": "Sob medida",
+      "foto": "prod-aco-armado",
+      "fotoAlt": "Aço armado: sapatas e vigas armadas na fábrica da Udiaço",
+      "resumo": "Vigas, sapatas e blocos armados na fábrica, amarrados ou soldados, no gabarito do seu projeto.",
+      "tituloGoogle": "Aço armado: vigas, sapatas e blocos de fundação · Udiaço",
+      "descricaoGoogle": "Vigas, sapatas e blocos de fundação armados na fábrica, amarrados ou soldados, no gabarito do projeto. A armação chega montada: é só posicionar e concretar.",
+      "oque": "A armação chega montada, no gabarito do projeto. É só posicionar e concretar.",
+      "onde": "Sapatas, blocos de fundação, viga baldrame e vigas.",
+      "medidas": "No gabarito do projeto, amarrado ou soldado.",
+      "acao": "Mandar o projeto",
+      "como": "sob-medida",
+      "galeria": [
+        { "foto": "armador", "legenda": "Armadores montando a armação" },
+        { "foto": "soldador-arco", "legenda": "Solda na fábrica da matriz" }
+      ],
+      "perguntas": ["montam-a-armacao", "corte-e-dobra", "entregas-por-etapa"],
+      "relacionados": ["corte-e-dobra", "colunas", "estaca-soldada"],
+      "naInicial": { "aparece": false }
+    },
+    {
+      "id": "colunas",
+      "nome": "Colunas",
+      "grupo": "Sob medida",
+      "foto": "prod-colunas",
+      "fotoAlt": "Colunas prontas, com os estribos soldados, na fábrica da Udiaço",
+      "resumo": "Colunas prontas em bitolas e alturas padrão ou sob medida, com estribos soldados. Direto para a forma.",
+      "tituloGoogle": "Colunas de aço prontas, com estribos soldados · Udiaço",
+      "descricaoGoogle": "Colunas de aço prontas para os pilares, com estribos soldados, em bitolas e alturas padrão ou sob medida. Vão direto para a forma. Entrega com frota própria.",
+      "oque": "Levam o peso da laje e da cobertura até a fundação. Chegam prontas, com os estribos soldados.",
+      "onde": "Nos pilares. As barras que sobram em cima emendam com o andar seguinte.",
+      "medidas": "Bitolas e alturas padrão ou sob medida.",
+      "acao": "Pedir orçamento",
+      "como": "sob-medida",
+      "galeria": [
+        { "foto": "armador", "legenda": "Armadores montando a armação" },
+        { "foto": "fabrica-mezanino", "legenda": "A fábrica da matriz vista do mezanino" }
+      ],
+      "perguntas": ["montam-a-armacao", "para-onde-entregam", "entregas-por-etapa"],
+      "relacionados": ["aco-armado", "vergalhoes", "corte-e-dobra"],
+      "naInicial": { "aparece": true, "grupo": "Estruturas armadas", "ordem": 1, "nome": "Coluna" }
+    },
+    {
+      "id": "estaca-soldada",
+      "nome": "Estaca soldada",
+      "grupo": "Sob medida",
+      "foto": "prod-estaca",
+      "fotoAlt": "Gaiola de estaca com a espiral soldada em máquina, na Udiaço",
+      "resumo": "Gaiolas de estaca com espiral soldada em máquina, no diâmetro e comprimento do projeto de fundação.",
+      "tituloGoogle": "Estaca soldada: armadura para fundação · Udiaço",
+      "descricaoGoogle": "Gaiolas de aço para estaca, com espiral soldada em máquina, no diâmetro e no comprimento do projeto de fundação. Entrega com frota própria.",
+      "oque": "Quando o solo perto da superfície é fraco, a estaca desce até achar solo firme. A gaiola de aço vai dentro dela.",
+      "onde": "Embaixo dos pilares, na fundação profunda.",
+      "medidas": "Diâmetro e comprimento conforme o projeto de fundação.",
+      "acao": "Pedir orçamento",
+      "como": "sob-medida",
+      "galeria": [
+        { "foto": "operario-estaca", "legenda": "Gaiolas de estaca prontas na fábrica" },
+        { "foto": "soldador-arco", "legenda": "Solda na fábrica da matriz" },
+        { "foto": "caminhao-perfil", "legenda": "Caminhão da frota própria carregado" }
+      ],
+      "perguntas": ["montam-a-armacao", "para-onde-entregam", "entregas-por-etapa"],
+      "relacionados": ["armadura-de-tubulao", "aco-armado", "colunas"],
+      "naInicial": { "aparece": true, "grupo": "Estruturas armadas", "ordem": 4 }
+    },
+    {
+      "id": "armadura-de-tubulao",
+      "nome": "Armadura de tubulão",
+      "grupo": "Sob medida",
+      "foto": "prod-tubulao",
+      "fotoAlt": "Por dentro de uma armadura de tubulão, na fábrica da Udiaço: barras longas, espiral soldada e a etiqueta da peça",
+      "fotoRecorte": "50% 90%",
+      "resumo": "Armadura para tubulão, fundação profunda de grande diâmetro, soldada em máquina conforme o projeto.",
+      "tituloGoogle": "Armadura de tubulão soldada em máquina · Udiaço",
+      "descricaoGoogle": "Armadura de aço para tubulão, a fundação profunda de grande diâmetro. Soldada em máquina, conforme o projeto, e entregue com frota própria.",
+      "oque": "Para cargas maiores, o tubulão desce como a estaca, com diâmetro maior e base alargada.",
+      "onde": "Na fundação de cargas maiores.",
+      "medidas": "Conforme o projeto de fundação.",
+      "acao": "Pedir orçamento",
+      "como": "sob-medida",
+      "galeria": [
+        { "foto": "operario-estaca", "legenda": "Gaiolas soldadas na fábrica" },
+        { "foto": "soldador-arco", "legenda": "Solda na fábrica da matriz" }
+      ],
+      "perguntas": ["montam-a-armacao", "para-onde-entregam", "entregas-por-etapa"],
+      "relacionados": ["estaca-soldada", "aco-armado", "colunas"],
+      "naInicial": { "aparece": false }
+    },
+    {
+      "id": "barras-de-transferencia",
+      "nome": "Barras de transferência",
+      "grupo": "Sob medida",
+      "foto": "prod-barras",
+      "fotoAlt": "Feixes de barras lisas de transferência, na Udiaço",
+      "resumo": "Barras lisas para juntas de pisos industriais e pavimentos de concreto, cortadas no comprimento do projeto.",
+      "tituloGoogle": "Barras de transferência para piso de concreto · Udiaço",
+      "descricaoGoogle": "Barras lisas de aço CA-25 para juntas de pisos industriais e pavimentos de concreto, cortadas no comprimento do projeto. Passam o peso de uma placa para a outra.",
+      "oque": "Ligam uma placa de concreto à vizinha. Quando o caminhão passa, o peso vai de uma placa para a outra, sem formar degrau.",
+      "onde": "Nas juntas de pisos industriais e pavimentos.",
+      "medidas": "Cortadas no comprimento do projeto.",
+      "acao": "Pedir orçamento",
+      "como": "sob-medida",
+      "video": "passo-corte-dobra",
+      "videoLegenda": "Vídeo real da fábrica da Udiaço, em Carapicuíba",
+      "passos": [
+        { "titulo": "Você manda o projeto", "texto": "Pelo WhatsApp, em PDF ou DWG, ou a lista de barras e comprimentos." },
+        { "titulo": "A fábrica corta", "texto": "Por máquina, no comprimento do projeto." },
+        { "titulo": "Chega pronta para a junta", "texto": "Com frota própria, programada por etapa do piso." }
+      ],
+      "desenho": {
+        "titulo": "Como a barra passa a carga",
+        "texto": "Sem barras, a roda do caminhão afunda uma placa e forma degrau na junta. Com barras, as duas placas dividem o peso. Toque no desenho para tirar e pôr as barras.",
+        "proporcao": "4 / 5"
+      },
+      "galeria": [
+        { "foto": "ponta-barras", "legenda": "Pontas de barras de perto" },
+        { "foto": "mar-de-feixes", "legenda": "Feixes de aço no pátio da Udiaço" }
+      ],
+      "perguntas": ["para-onde-entregam", "frete", "entregas-por-etapa"],
+      "relacionados": ["vergalhoes", "malha-soldada", "corte-e-dobra"],
+      "naInicial": { "aparece": true, "grupo": "Produtos standard", "ordem": 6 }
+    },
+    {
+      "id": "vergalhoes",
+      "nome": "Vergalhões",
+      "grupo": "Pronta-entrega",
+      "foto": "prod-vergalhoes",
+      "fotoAlt": "Vergalhões no estoque da Udiaço",
+      "resumo": "CA-50 de 6,3 a 32 mm e CA-60 de 4,2 a 5,0 mm, retos ou em rolo, com certificado de qualidade. Pronta entrega e corte no comprimento que a obra precisa.",
+      "tituloGoogle": "Vergalhões CA-50 e CA-60, retos ou em rolo · Udiaço",
+      "descricaoGoogle": "Vergalhões NBR 7480: CA-50 de 6,3 a 32 mm e CA-60 de 4,2 a 5,0 mm, em barras de 12 m ou em rolos, com certificado da usina. Pronta entrega ou corte sob medida.",
+      "oque": "O concreto aguenta muito peso, mas racha quando é puxado ou dobrado. O vergalhão é quem aguenta esse puxão.",
+      "onde": "Dentro de todas as peças de concreto: fundação, baldrame, coluna, viga e laje.",
+      "medidas": "CA-50 de 6,3 a 32 mm. CA-60 de 4,2 a 5,0 mm. Barras de 12 m ou rolos.",
+      "acao": "Pedir orçamento",
+      "como": "pronta-entrega",
+      "galeria": [
+        { "foto": "prod-vergalhoes", "legenda": "Pontas de vergalhão de perto" },
+        { "foto": "corredor-vergalhoes", "legenda": "O corredor do estoque de vergalhões" },
+        { "foto": "mar-de-feixes", "legenda": "Feixes de aço no pátio da Udiaço" }
+      ],
+      "perguntas": [
+        {
+          "pergunta": "Quais bitolas de vergalhão vocês têm em estoque?",
+          "resposta": "A gente tem toda a linha CA-50 (6,3 a 32 mm) e CA-60 (4,2 a 5,0 mm), em barras de 12 m ou em rolos, e também o vergalhão cortado no comprimento que a obra pedir."
+        },
+        {
+          "pergunta": "O aço tem certificado de qualidade?",
+          "resposta": "Sim. Todo vergalhão sai com o certificado da usina e rastreabilidade por corrida, conforme a ABNT NBR 7480."
+        },
+        "pequena-quantidade"
+      ],
+      "relacionados": ["corte-e-dobra", "colunas", "arame-recozido"],
+      "naInicial": { "aparece": true, "grupo": "Produtos standard", "ordem": 1 }
+    },
+    {
+      "id": "malha-soldada",
+      "nome": "Malha soldada",
+      "grupo": "Pronta-entrega",
+      "foto": "prod-malha",
+      "fotoAlt": "Painéis de malha soldada empilhados na Udiaço",
+      "resumo": "Telas soldadas leves e pesadas para lajes, pisos e contrapisos, em painéis padrão ou cortadas sob medida.",
+      "tituloGoogle": "Malha soldada (tela soldada) para laje e piso · Udiaço",
+      "descricaoGoogle": "Malha soldada, também chamada de tela soldada, para lajes, pisos e contrapisos. Painéis padrão ou cortados sob medida. Entrega com frota própria.",
+      "oque": "Também chamada de tela soldada. Ajuda a segurar as rachaduras do concreto e distribui o esforço.",
+      "onde": "Sobre a laje, em pisos e contrapisos.",
+      "medidas": "Painéis padrão ou cortados sob medida.",
+      "acao": "Pedir orçamento",
+      "como": "pronta-entrega",
+      "galeria": [
+        { "foto": "carregamento", "legenda": "Carga saindo da fábrica no caminhão da frota própria" },
+        { "foto": "caminhao-perfil", "legenda": "Caminhão da frota própria com a carga já apoiada na carroceria" }
+      ],
+      "perguntas": ["pequena-quantidade", "para-onde-entregam", "frete"],
+      "relacionados": ["trelicas", "vergalhoes", "barras-de-transferencia"],
+      "naInicial": { "aparece": true, "grupo": "Produtos standard", "ordem": 2 }
+    },
+    {
+      "id": "trelicas",
+      "nome": "Treliças",
+      "grupo": "Pronta-entrega",
+      "foto": "prod-trelica",
+      "fotoAlt": "Treliças para laje empilhadas na Udiaço",
+      "resumo": "Treliças para lajes pré-moldadas em diversas alturas, com barras nervuradas e diagonais soldadas.",
+      "tituloGoogle": "Treliças de aço para laje pré-moldada · Udiaço",
+      "descricaoGoogle": "Treliças de aço CA-60 nervurado para lajes pré-moldadas, em diversas alturas, com diagonais soldadas. Pronta entrega, com frota própria.",
+      "oque": "A costela da laje. Vence o vão de uma viga à outra, e a lajota se apoia nela antes do concreto chegar.",
+      "onde": "Nas lajes pré-moldadas.",
+      "medidas": "Diversas alturas.",
+      "acao": "Pedir orçamento",
+      "como": "pronta-entrega",
+      "galeria": [{ "foto": "galpao-empilhadeira", "legenda": "O galpão de estoque da matriz" }],
+      "perguntas": ["pequena-quantidade", "para-onde-entregam", "frete"],
+      "relacionados": ["malha-soldada", "vergalhoes", "arame-recozido"],
+      "naInicial": { "aparece": false }
+    },
+    {
+      "id": "tela-expandida",
+      "nome": "Tela expandida",
+      "grupo": "Pronta-entrega",
+      "foto": "perto-tela",
+      "fotoAlt": "Tela expandida na junta da parede com o pilar",
+      "resumo": "Tela metálica expandida para reforço na construção.",
+      "tituloGoogle": "Tela expandida para alvenaria · Udiaço",
+      "descricaoGoogle": "Tela metálica expandida para reforçar o encontro de materiais diferentes, como o da parede com o pilar. Pronta entrega, com frota própria.",
+      "oque": "Reforça encontros entre materiais diferentes, como o da parede com o pilar.",
+      "onde": "Nos encontros da alvenaria com a estrutura.",
+      "medidas": "",
+      "acao": "Pedir orçamento",
+      "como": "pronta-entrega",
+      "galeria": [
+        { "foto": "galpao-empilhadeira", "legenda": "O galpão de estoque da matriz" },
+        { "foto": "carregamento", "legenda": "Carga saindo da fábrica no caminhão da frota própria" }
+      ],
+      "perguntas": ["pequena-quantidade", "para-onde-entregam", "frete"],
+      "relacionados": ["arame-recozido", "colunas", "malha-soldada"],
+      "naInicial": { "aparece": false }
+    },
+    {
+      "id": "arame-recozido",
+      "nome": "Arame recozido",
+      "grupo": "Pronta-entrega",
+      "foto": "prod-arame-recozido",
+      "fotoAlt": "Arame recozido amarrando barras e estribos",
+      "resumo": "Arame recozido para amarração de ferragem, em rolos, nas bitolas mais usadas no canteiro.",
+      "tituloGoogle": "Arame recozido para amarração de ferragem · Udiaço",
+      "descricaoGoogle": "Arame recozido para amarrar barras e estribos, em rolos, nas bitolas mais usadas no canteiro. Pronta entrega, com frota própria.",
+      "oque": "Não faz força na estrutura. Amarra as barras para que nada saia do lugar quando o concreto cair.",
+      "onde": "Em cada cruzamento entre barra e estribo.",
+      "medidas": "Rolos, nas bitolas mais usadas no canteiro.",
+      "acao": "Pedir orçamento",
+      "como": "pronta-entrega",
+      "galeria": [{ "foto": "armador", "legenda": "Armadores montando a armação" }],
+      "perguntas": ["pequena-quantidade", "para-onde-entregam", "frete"],
+      "relacionados": ["arame-galvanizado", "vergalhoes", "corte-e-dobra"],
+      "naInicial": { "aparece": true, "grupo": "Produtos standard", "ordem": 5 }
+    },
+    {
+      "id": "arame-galvanizado",
+      "nome": "Arame galvanizado",
+      "grupo": "Pronta-entrega",
+      "foto": "prod-arame-galvanizado",
+      "fotoAlt": "Rolos de arame galvanizado",
+      "resumo": "Arame galvanizado para cercas, amarrações e usos gerais, com proteção contra corrosão.",
+      "tituloGoogle": "Arame galvanizado em rolo · Udiaço",
+      "descricaoGoogle": "Arame galvanizado em rolos para cercas e amarrações ao ar livre, com camada de zinco que protege da ferrugem. Pronta entrega, com frota própria.",
+      "oque": "Recebe uma camada de zinco que protege da ferrugem. Por isso vai no que fica no tempo.",
+      "onde": "Em cercas e amarrações ao ar livre.",
+      "medidas": "Rolos.",
+      "acao": "Pedir orçamento",
+      "como": "pronta-entrega",
+      "galeria": [
+        { "foto": "galpao-empilhadeira", "legenda": "O galpão de estoque da matriz" },
+        { "foto": "caminhao-galpao", "legenda": "Caminhão da frota própria carregando no galpão" }
+      ],
+      "perguntas": ["pequena-quantidade", "para-onde-entregam", "frete"],
+      "relacionados": ["arame-recozido", "pregos", "vergalhoes"],
+      "naInicial": { "aparece": false }
+    },
+    {
+      "id": "pregos",
+      "nome": "Pregos",
+      "grupo": "Pronta-entrega",
+      "foto": "prod-pregos",
+      "fotoAlt": "Pacote de pregos com a marca Udiaço",
+      "resumo": "Pregos com cabeça para uso geral, embalados com a marca Udiaço, em caixas e pacotes de 1 kg.",
+      "tituloGoogle": "Pregos com cabeça para obra · Udiaço",
+      "descricaoGoogle": "Pregos com cabeça para fôrmas de madeira e uso geral, em caixas e pacotes de 1 kg com a marca Udiaço. Pronta entrega, com frota própria.",
+      "oque": "Seguram as fôrmas de madeira até o concreto secar.",
+      "onde": "Nas fôrmas de pilares e vigas, durante a concretagem.",
+      "medidas": "Caixas e pacotes de 1 kg.",
+      "acao": "Pedir orçamento",
+      "como": "pronta-entrega",
+      "galeria": [
+        { "foto": "b-marca-caixa", "legenda": "A caixa e o pacote de pregos com a marca Udiaço" },
+        { "foto": "galpao-empilhadeira", "legenda": "O galpão de estoque da matriz" }
+      ],
+      "perguntas": ["pequena-quantidade", "para-onde-entregam", "frete"],
+      "relacionados": ["arame-recozido", "arame-galvanizado", "vergalhoes"],
+      "naInicial": { "aparece": true, "grupo": "Produtos standard", "ordem": 7 }
+    }
+  ]
+}

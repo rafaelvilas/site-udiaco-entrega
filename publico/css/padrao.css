@@ -1,0 +1,206 @@
+/* O PADRÃO VISUAL DO SITE: cores, letras, botões, menu, rodapé. Vale para todas as páginas.
+   A regra das cores: fundo branco, letra quase preta; o verde-escuro da marca (#003F12) nos botões e nos poucos blocos escuros (a entrada,
+   a história e o fecho); o amarelo (#FFEC00) só no logo, na etiqueta e no ponto final das frases grandes.
+   Para mudar uma cor, mude no :root, aqui embaixo: as páginas, os brilhos e os pontos da abertura acompanham. A do botão é --botao, com
+   --botao-por-cima para quando o mouse passa e --botao-letra, que tem de se ler bem nas duas. O amarelo está em números
+   (255 236 0 é o mesmo que #FFEC00). O logo é uma imagem (publico/img/logo-*) e os desenhos técnicos têm a cor deles (css/anatomia.css).
+   Letras: as da marca (Archivo nos títulos e Barlow no texto, guardadas em publico/fontes), em largura normal, peso médio, frase normal. */
+/* esta Archivo é um recorte só com o que o site usa: largura normal, pesos 400 a 700, as letras do português (27 KB; a inteira tem
+   90 KB). Uma letra que falte no recorte (outro alfabeto, por exemplo) aparece em Arial. */
+@font-face{font-family:Archivo;src:url(/fontes/archivo.woff2) format('woff2');font-weight:400 700;font-display:swap}
+@font-face{font-family:Barlow;src:url(/fontes/barlow-400-latin.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Barlow;src:url(/fontes/barlow-500-latin.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Barlow;src:url(/fontes/barlow-600-latin.woff2) format('woff2');font-weight:600;font-display:swap}
+:root{
+  --botao:var(--verde);--botao-por-cima:var(--noite);--botao-letra:#fff;
+  --verde:#003F12;--noite:#0B2614;--amarelo-rgb:255 236 0;--amarelo:rgb(var(--amarelo-rgb));--tinta:#121412;--suave:#5E625E;--apagado:#C5C8C3;--linha:#DCDDD8;--cinza:#F2F2EF;--estudio:rgb(228,224,219);
+  --titulo:Archivo,Arial,sans-serif;--texto:Barlow,system-ui,Arial,sans-serif;
+  --m:clamp(18px,3.4vw,56px);--nav:64px;--aba:clamp(28px,4vw,52px);
+  --seta:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 14'%3E%3Cpath d='M0 7h18M12 1l6 6-6 6' fill='none' stroke='%23000' stroke-width='1.7'/%3E%3C/svg%3E")}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:var(--nav)}
+body{margin:0;background:#fff;color:var(--tinta);font:400 1.125rem/1.5 var(--texto);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,video,svg,canvas{display:block;max-width:100%}
+img{height:auto}
+a{color:inherit}
+h1,h2,h3,p,figure,dl,dd,ol,ul{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+.pular{position:absolute;left:-999px}.pular:focus{left:12px;top:12px;z-index:99;background:var(--verde);color:#fff;padding:10px 14px;font-weight:600}
+:focus-visible{outline:3px solid var(--verde);outline-offset:3px}
+/* no fundo escuro o contorno verde sumia */
+.escuro :focus-visible,.rodape :focus-visible{outline-color:var(--amarelo)}   /* a abertura e o passeio da obra têm a regra deles */
+[data-pulo]:focus{outline:none}   /* o trecho que recebe o foco depois de um pulo longo (padrao.js, bloco 5) não ganha contorno */
+/* a barra de baixo (56 px) cobria o link com o foco; a folga do iPhone entra na conta */
+@media (max-width:999px){html{scroll-padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}}
+.so-leitor{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- LETRAS ---------- */
+/* em rem: seguem o tamanho de letra escolhido no navegador e crescem mais com o zoom; o meio mistura rem e vw. Todas as letras do site
+   estão em rem (menos as da abertura, entrada.css); os títulos próprios de cada página seguem a mesma conta: um mínimo, um teto, e um
+   terço do mínimo em rem no meio. Com a letra do navegador muito grande, a palavra longa quebra em vez de vazar */
+.h-xl,.h-l,.h-m,.h-s{font-family:var(--titulo);font-weight:600;letter-spacing:-.035em;text-wrap:balance;overflow-wrap:break-word}
+.h-xl{font-size:clamp(2.875rem,1rem + 7.41vw,8.5rem);line-height:.94}
+.h-l{font-size:clamp(2.25rem,1rem + 4.42vw,5.5rem);line-height:.98}
+.h-m{font-size:clamp(1.625rem,.75rem + 2.14vw,2.875rem);line-height:1.06;letter-spacing:-.025em}
+.h-s{font-size:clamp(1.25rem,.5rem + 1.18vw,1.625rem);line-height:1.15;letter-spacing:-.015em}
+.rot{display:inline-flex;align-items:center;gap:10px;font:600 .8125rem/1.2 var(--titulo);letter-spacing:.14em;text-transform:uppercase;color:var(--suave)}
+.rot::before{content:"";width:8px;height:8px;background:var(--verde);flex:none}
+.lead{font-size:clamp(1.125rem,.5rem + .92vw,1.375rem);line-height:1.45;max-width:36ch;color:var(--suave)}
+/* o ponto final das frases grandes: verde no fundo claro, amarelo no escuro. Fora isso, amarelo só no logo e na etiqueta */
+.ponto{color:var(--verde)}
+.escuro .ponto,.janela.cheia .ponto{color:var(--amarelo)}
+
+/* ---------- BOTÕES ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:52px;padding:0 24px;background:var(--botao);color:var(--botao-letra);font:600 1.0625rem/1 var(--titulo);letter-spacing:-.005em;text-decoration:none;text-align:center;border:0;border-radius:0;cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--botao-por-cima)}
+.btn::after{content:"";flex:none;width:1.05em;height:.75em;background:currentColor;-webkit-mask:var(--seta) center/contain no-repeat;mask:var(--seta) center/contain no-repeat;transition:transform .2s}
+/* a seta no meio do texto (a obra): <span class="seta" aria-hidden="true"></span>; .esq aponta para a esquerda */
+.seta{display:inline-block;width:1.05em;height:.75em;vertical-align:-.04em;background:currentColor;-webkit-mask:var(--seta) center/contain no-repeat;mask:var(--seta) center/contain no-repeat}
+.seta.esq{transform:scaleX(-1)}
+.btn:hover::after{transform:translateX(3px)}
+.btn-linha{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn-linha:hover{background:var(--tinta);color:#fff;box-shadow:none}
+.escuro .btn{background:#fff;color:var(--noite)}
+.escuro .btn:hover{background:var(--amarelo)}
+.escuro .btn-linha{background:transparent;color:#fff}
+.escuro .btn-linha:hover{background:#fff;color:var(--noite)}
+.botoes{display:flex;flex-wrap:wrap;gap:10px}
+
+/* ---------- A ETIQUETA: o objeto real da Udiaço, o único bloco amarelo ---------- */
+.etq{position:relative;display:inline-block;background:var(--amarelo);color:var(--tinta);padding:10px 14px 10px 36px;font:500 .875rem/1.25 var(--texto)}
+.etq::before{content:"";position:absolute;left:12px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2.5px var(--tinta)}
+.etq b{display:block;font:700 .9375rem/1.1 var(--titulo)}
+
+/* ---------- A ABA: o recorte no alto de um bloco, como a aba de uma pasta. O bloco com a aba sobe por
+   cima do anterior. A cor da aba é a do próprio bloco (--fundo). ---------- */
+.com-aba{position:relative;z-index:2;--fundo:#fff;background:var(--fundo)}
+.com-aba::before{content:"";position:absolute;left:0;bottom:100%;width:min(36%,520px);height:var(--aba);background:var(--fundo);clip-path:polygon(0 0,calc(100% - var(--aba)) 0,100% 100%,0 100%);pointer-events:none}
+.com-aba.aba-direita::before{left:auto;right:0;clip-path:polygon(var(--aba) 0,100% 0,100% 100%,0 100%)}
+
+/* ---------- BLOCO ESCURO: a história, o fecho e qualquer outro com a classe "escuro" ---------- */
+.escuro{color:#fff}
+.escuro .rot{color:#A9BBAE}
+.escuro .rot::before{background:var(--amarelo)}
+.escuro .lead{color:#C9D3CB}
+
+/* ---------- O FECHO, no fim das páginas (moldes/partes/fecho.html): o bloco verde-escuro sobe com a aba ---------- */
+.fim{--fundo:var(--noite);padding:clamp(72px,10vw,150px) var(--m) clamp(48px,6vw,80px);display:grid;gap:22px;justify-items:start}
+.fim-chama{font-size:clamp(3.25rem,1.0833rem + 8.98vw,10.625rem)}
+.unidades{list-style:none;padding:0;margin-top:clamp(28px,5vw,64px);display:grid;gap:0;width:100%}
+.unidades li{display:grid;gap:4px;padding:18px 0;border-top:1px solid rgba(255,255,255,.18)}
+.unidades b{font:600 1.375rem/1.1 var(--titulo);letter-spacing:-.02em}
+.unidades span{color:#B9C4BC;font-size:.9375rem}
+.unidades a{color:#fff;font:500 1.125rem/1.2 var(--titulo);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}   /* 44 px no toque */
+.unidades a:hover{text-decoration:underline}
+@media (min-width:760px){.unidades{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px}}
+
+/* ---------- SÓ O LOGO, no lugar do menu (menu: so-a-marca) ---------- */
+.nao-achou-marca{display:inline-block;padding:20px clamp(20px,6vw,96px)}
+.nao-achou-marca img{width:auto;height:44px}
+
+/* ---------- CABEÇALHO ---------- */
+/* fundo branco cheio: com 4% de transparência, a aba do bloco de baixo aparecia dentro do menu. --esq e o padding da direita:
+   a folga do iPhone deitado, já que a página pede tela cheia (viewport-fit=cover) */
+.menu{--esq:max(var(--m),env(safe-area-inset-left,0px));position:fixed;z-index:50;left:0;right:0;top:0;height:var(--nav);display:flex;align-items:center;gap:0;padding:0 env(safe-area-inset-right,0px) 0 var(--esq);background:#fff;box-shadow:0 1px 0 var(--linha);transition:transform .35s}
+.menu-marca{display:flex;align-items:center;align-self:stretch;flex:none;margin-right:18px}
+.menu-marca img{width:auto;height:40px}
+.menu-itens{display:none;flex:1;align-items:stretch;height:100%;gap:2px}
+.menu-itens a,.menu-abre{display:flex;align-items:center;padding:0 12px;color:var(--tinta);text-decoration:none;font:500 1rem/1 var(--titulo);white-space:nowrap;border:0;background:transparent}
+.menu-itens a:hover,.menu-itens a.ativo{color:var(--verde);box-shadow:inset 0 -2px 0 var(--verde)}
+.menu-abre{margin-left:auto;min-width:44px;height:100%}
+.menu-chama{display:flex;align-items:center;height:100%;padding:0 22px;background:var(--botao);color:var(--botao-letra);text-decoration:none;font:600 1rem/1 var(--titulo);white-space:nowrap}
+.menu-chama:hover{background:var(--botao-por-cima)}
+/* o menu aberto rola por dentro quando não cabe (celular deitado: o Blog ficava fora da tela) */
+.menu.aberto{height:auto;flex-wrap:wrap;background:#fff;max-height:100vh;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain}
+.menu.aberto .menu-marca,.menu.aberto .menu-abre,.menu.aberto .menu-chama{height:var(--nav)}
+.menu.aberto .menu-itens{display:flex;flex-direction:column;order:9;flex-basis:100%;height:auto;margin-left:calc(-1 * var(--esq));padding:8px 0 18px;border-top:1px solid var(--linha)}
+.menu.aberto .menu-itens a{min-height:54px;font-size:1.625rem;letter-spacing:-.02em;padding:0 var(--esq)}
+@media (max-height:420px){.menu.aberto .menu-itens{padding:4px 0 8px}.menu.aberto .menu-itens a{min-height:44px;font-size:1.25rem}}
+@media (max-width:999px){.menu-chama{font-size:.9375rem;padding:0 14px}}
+@media (min-width:1000px){.menu-itens{display:flex}.menu-abre{display:none}}
+@media (max-width:359px){.menu-chama{display:none}}
+/* sem JavaScript, o botão "Menu" não abre nada: some, e os itens ficam na própria barra, rolando de lado. Pelo CSS
+   (scripting), e não por uma classe posta pelo padrao.js: o padrao.js chega depois do cabeçalho, e o cabeçalho piscaria */
+@media (scripting:none) and (max-width:999px){
+  .menu-abre{display:none}
+  .menu-itens{display:flex;min-width:0;overflow-x:auto;scrollbar-width:none}
+  .menu-itens a{padding:0 9px;font-size:.9375rem;outline-offset:-3px}   /* a faixa rola de lado e cortaria o contorno de fora */
+}
+/* ali o botão verde do cabeçalho espremia os itens; ele já está na barra de baixo, que só some no celular deitado */
+@media (scripting:none) and (max-width:999px) and (min-height:481px){.menu-chama{display:none}.menu{padding-right:6px}}
+
+/* ---------- BARRA DE BAIXO do celular ---------- */
+/* a folga de baixo do iPhone (a faixa do gesto de voltar) fica sob a barra, e não sob os botões */
+.baixo{position:fixed;z-index:45;left:0;right:0;bottom:0;display:grid;grid-template-columns:1.5fr 1fr 1fr;padding-bottom:env(safe-area-inset-bottom,0px);background:#fff;box-shadow:0 -1px 0 var(--linha)}
+.baixo a{height:56px;display:flex;align-items:center;justify-content:center;color:var(--tinta);text-decoration:none;font:600 .9375rem/1 var(--titulo)}
+.baixo a:first-child{background:var(--botao);color:var(--botao-letra)}
+.baixo a+a{box-shadow:inset 1px 0 0 var(--linha)}
+@media (min-width:1000px){.baixo{display:none}}
+body{padding-bottom:calc(56px + env(safe-area-inset-bottom,0px))}@media (min-width:1000px){body{padding-bottom:0}}
+body:not(:has(.baixo)){padding-bottom:0}html:not(:has(.baixo)){scroll-padding-bottom:0}   /* a obra não tem a barra */
+/* celular deitado: o menu (64 px) e a barra (56 px) comiam um terço da tela. A barra some; o "Mandar o projeto" do menu fica */
+@media (max-height:480px) and (orientation:landscape){.baixo{display:none}body{padding-bottom:0}html{scroll-padding-bottom:0}}
+
+/* ---------- RODAPÉ ---------- */
+.rodape{background:var(--noite);color:#B9C4BC;font-size:1rem;padding:40px var(--m) 24px}
+.rodape a{color:#fff;text-decoration:none}
+.rodape a:hover{text-decoration:underline}
+.rodape-grade{display:grid;grid-template-columns:1fr 1fr;gap:34px 22px}
+.rodape h2{font:600 .75rem/1.2 var(--titulo);letter-spacing:.14em;text-transform:uppercase;color:#8FA596;margin-bottom:12px}
+.rodape ul{list-style:none;padding:0;display:grid;gap:2px}
+.rodape li a{display:inline-flex;align-items:center;min-height:34px}
+.rodape-unid li{display:grid;padding:4px 0}
+.rodape-unid small{color:#9FB0A4;font-size:.875rem}
+.rodape-legal{margin-top:40px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);display:grid;gap:4px;font-size:.8125rem;color:#9FB0A4}
+@media (min-width:900px){.rodape-grade{grid-template-columns:1.2fr 1fr 1fr 1fr}.rodape{padding:64px var(--m) 28px}}
+/* no toque, cada link do rodapé com 44 px de altura (eram 34) */
+@media (max-width:899px){.rodape li a{min-height:44px}.rodape-unid li{padding:0}}
+/* abaixo de 480 px, Unidades e Fale com a gente na largura toda: em meia coluna, os telefones quebravam no meio do número */
+@media (max-width:599px){.rodape-grade>div:has(.rodape-unid),.rodape-grade>div:has(a[href^="tel:"]){grid-column:1/-1}}   /* 599: com letra maior, de 480 a 530 px ainda quebrava */
+
+/* ---------- PAUSAR/TOCAR sobre os vídeos que tocam sozinhos. O botão nasce pelo js/produto.js,
+   logo depois do <video>, dentro da mesma figura em grade, e se põe sobre o canto de baixo do vídeo ---------- */
+/* o vídeo fica na mesma casa da grade que o botão (senão desce uma linha). Pelos nomes das figuras, para valer também nos
+   navegadores sem :has; a regra com :has fica separada, para os outros casos */
+.prod-video>video,.prod-laco>video{grid-area:1/1}
+figure:has(> .vid-botao) > video{grid-area:1/1}
+.vid-botao{grid-area:1/1;align-self:end;justify-self:start;z-index:1;margin:12px;display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 16px;border:0;background:#fff;color:var(--tinta);font:600 .9375rem/1 var(--titulo);box-shadow:0 1px 6px rgba(0,0,0,.2)}
+.vid-botao:hover{background:var(--verde);color:#fff}
+.vid-botao::before{content:"";flex:none;width:10px;height:12px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.vid-botao[data-estado=toca]::before{width:3.5px;clip-path:none;box-shadow:6px 0 0 currentColor;margin-right:6px}
+
+/* PASSAGEM ENTRE PÁGINAS, onde o navegador sabe fazer */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:.2s ease both padrao-sai}
+::view-transition-new(root){animation:.3s ease both padrao-entra}
+@keyframes padrao-sai{to{opacity:0}}
+@keyframes padrao-entra{from{opacity:0}}
+.menu{view-transition-name:menu}
+
+/* ALTO CONTRASTE do Windows: o modo zera as sombras e os fundos, e os botões viravam texto solto; borda de verdade, e a seta
+   desenhada na cor do texto */
+@media (forced-colors:active){
+  .btn,.menu-chama,.baixo a,.vid-botao{border:1.5px solid ButtonText}
+  .menu{border-bottom:1px solid CanvasText}.baixo{border-top:1px solid CanvasText}
+  .btn::after,.seta{forced-color-adjust:none;background:LinkText}button.btn::after,button .seta{background:ButtonText}
+  .menu-itens a.ativo{text-decoration:underline;text-underline-offset:6px}.ob-seta{border:1.5px solid ButtonText}   /* o sublinhado e a borda eram sombra */
+}
+/* IMPRESSÃO: sem o menu e a barra de baixo (o navegador repetia os dois em cada folha, por cima do texto); os blocos escuros saem
+   com o fundo, senão a letra branca some no papel */
+@media print{
+  .menu,.baixo,.pular,.vid-botao{display:none!important}
+  body{padding:0}html{scroll-padding:0}
+  .escuro,.rodape,.btn,.etq,.seta,.ind-obra-ir{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .anima .surge{opacity:1!important;transform:none!important}   /* os blocos que surgem ao rolar ficavam de fora */
+  h1,h2,h3,.rot{break-after:avoid}img,video,figure{break-inside:avoid}
+}
+
+.junto{white-space:nowrap}   /* código de aço ou de norma, como CA-50: não quebra no hífen (ferramentas/lib/codigos.mjs) */
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  /* todas as partes da passagem entre páginas, o menu inclusive (ele tem nome próprio na passagem e ainda deslizava) */
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+}

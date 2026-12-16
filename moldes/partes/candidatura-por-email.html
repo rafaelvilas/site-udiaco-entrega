@@ -1,0 +1,13 @@
+<!-- Como se candidatar por e-mail: entra quando conteudo/contatos.json tem curriculo.email e o envio pelo site não está ligado. O endereço
+     aparece escrito, e não só no botão, para quem precisa copiar. -->
+<section class="tc-enviar" id="enviar" aria-labelledby="t-enviar">
+  <div class="tc-cab tc-enviar-cab">
+    <p class="rot">Candidate-se</p>
+    <h2 class="h-l" id="t-enviar">Venha construir com a gente<span class="ponto">.</span></h2>
+    <p class="tc-apoio">Mande o currículo para o RH da Udiaço, com o nome da vaga no assunto:</p>
+    <a class="tc-email" href="{{vagas.escrever}}" data-vaga="Sem vaga escolhida">{{vagas.email}}</a>
+    <p class="tc-apoio">Se preferir falar com alguém, ligue para a unidade mais perto de você.</p>
+  </div>
+  <ul class="tc-telefones" data-onde="unidades">{{contatos.telefonesDasUnidades}}
+  </ul>
+</section>

@@ -1,0 +1,185 @@
+/* A página inicial, na ordem: 1 a abertura com o caminhão (css/entrada.css); 2 "Corte e dobra tem marca." e o que a obra ganha; 3 o
+   tamanho da Udiaço em cartões; 4 os produtos; 5 a história; 6 o blog; 7 o fecho. */
+.sec{padding:clamp(72px,11vw,160px) var(--m)}
+
+/* ==================== 2. A JANELA: a foto abre por uma janela até a tela toda ==================== */
+.janela{position:relative;height:240vh}
+.janela-tela{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;transition:background .45s}
+.janela.cheia .janela-tela{background:var(--noite)}
+.janela-texto{position:absolute;z-index:2;left:var(--m);top:calc(var(--nav) + 5vh);display:grid;gap:16px;transition:color .45s}
+.janela-texto .rot{transition:color .45s}
+.janela-foto{position:absolute;inset:0;background:var(--cinza);clip-path:inset(55% 6% 7% 44%)}
+.janela-foto img{width:100%;height:100%;object-fit:cover}
+.janela-foto::after{content:"";position:absolute;inset:0;background:rgba(8,14,10,.3);opacity:0;transition:opacity .45s}
+.janela-legenda{position:absolute;right:var(--m);bottom:calc(20px + env(safe-area-inset-bottom));z-index:2;font:500 .8125rem/1.2 var(--titulo);color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.5);opacity:0;transition:opacity .45s}
+.janela.cheia .janela-foto::after,.janela.cheia .janela-legenda{opacity:1}
+.janela.cheia .janela-texto,.janela.cheia .janela-texto .rot{color:#fff}
+#marca .janela-foto img{object-position:50% 12%}
+.janela-hist .janela-foto img{object-position:50% 62%}   /* a equipe no salão: divide o corte; a fileira de trás fica abaixo do menu em 16:9 e em 2:1, e o título segue sobre o chão e as pernas, não sobre rostos */
+.janela-hist .janela-foto{clip-path:inset(12% 6% 50% 40%)}
+.janela-hist .janela-texto{top:auto;bottom:8vh}
+.janela-hist .janela-legenda{bottom:auto;top:calc(var(--nav) + 16px)}
+@media (max-width:819px){
+  .janela{height:190vh}
+  .janela-foto{clip-path:inset(50% 7% 9% 7%)}
+  .janela-hist .janela-foto,#marca .janela-foto{clip-path:inset(14% 7% 50% 7%)}
+  #marca .janela-texto{top:auto;bottom:9vh}
+  /* no celular, a foto do pátio aparece inteira (os caminhões, a pilha de rolos e o outdoor), sobre o verde-escuro */
+  #marca .janela-foto{background:var(--noite)}
+  #marca .janela-foto img{object-fit:contain;object-position:50% 28%}
+  #marca .janela-legenda{bottom:auto;top:calc(var(--nav) + 12px)}
+  #marca .janela-foto::after{display:none}   /* o título fica fora da foto: o véu escuro não precisa apagá-la */
+  .janela-texto{top:calc(var(--nav) + 4vh);right:var(--m)}
+  .janela .h-xl{font-size:clamp(2.75rem,.9167rem + 10.617vw,5rem)}
+}
+@media (prefers-reduced-motion:reduce){
+  .janela{height:auto}
+  /* fundo escuro: o título é branco, e no celular a foto do pátio fica inteira (contain) com sobra em volta */
+  .janela-tela{position:relative;height:auto;min-height:80svh;display:grid;align-content:end;background:var(--noite)}
+  /* os seletores mais fortes do recorte (.janela-hist, #marca no celular) também perdem o recorte: senão a foto segue presa na
+     janelinha, o título ficava branco sobre branco no celular e a legenda da História saía cortada */
+  .janela .janela-foto,.janela-hist .janela-foto,#marca .janela-foto{clip-path:none}
+  .janela-foto::after,.janela-legenda{opacity:1}
+  .janela-texto,.janela-texto .rot{color:#fff}
+  .janela .ponto{color:var(--amarelo)}   /* o ponto final verde sumia no fundo escuro */
+}
+
+/* ==================== 2b. O QUE A OBRA GANHA: três portas lado a lado ==================== */
+.ganhos{padding:clamp(72px,10vw,150px) var(--m) clamp(64px,9vw,130px)}
+.ganhos-cab{display:grid;gap:18px;margin-bottom:clamp(32px,5vw,64px)}
+.portas{list-style:none;padding:0;display:grid;gap:14px}
+.porta{background:var(--cinza);display:grid;grid-template-rows:auto auto auto 1fr auto;align-content:start;padding:clamp(20px,2vw,28px)}
+.porta-n{font:500 .875rem/1 var(--titulo);letter-spacing:.06em;color:var(--suave)}
+.porta-titulo{margin-top:16px;font:600 clamp(1.4375rem,.4792rem + 1.414vw,1.875rem)/1.1 var(--titulo);letter-spacing:-.025em;text-wrap:balance}
+.porta p{margin-top:10px;color:var(--suave);font-size:clamp(1rem,.3333rem + .809vw,1.125rem);line-height:1.45;max-width:34ch}
+.porta-midia{margin:22px 0 0;aspect-ratio:4/3;background:var(--linha);overflow:hidden;align-self:end}
+.porta-midia img,.porta-midia video{width:100%;height:100%;object-fit:cover;display:block}
+.porta-midia img[src*="armador-"]{object-position:50% 25%}  /* foto em pé; mostra os rostos e as mãos na armação */
+.porta-link{margin-top:20px;justify-self:start}
+.ganhos-pe{margin-top:clamp(32px,5vw,64px)}
+@media (min-width:900px){.portas{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
+.anima .porta{opacity:0;transform:translateY(48px);transition:opacity .7s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.anima .ganhos.visto .porta{opacity:1;transform:none}
+.anima .ganhos.visto .porta:nth-child(2){transition-delay:.12s}
+.anima .ganhos.visto .porta:nth-child(3){transition-delay:.24s}
+
+/* ==================== 3. O TAMANHO DA UDIAÇO: cartões que sobem um a um ==================== */
+.tamanho{padding:clamp(72px,10vw,150px) var(--m);border-top:1px solid var(--linha)}
+.tamanho-cab{display:grid;gap:18px;max-width:1100px;margin:0 auto clamp(36px,6vw,72px);text-align:center;justify-items:center}
+.tamanho-cab .h-l{max-width:13em}
+.cartoes{list-style:none;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.cartao{background:var(--cinza);padding:12px 12px 22px;display:grid;gap:10px;align-content:start}
+.cartao img{width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:8px}
+.cartao-n{font:600 clamp(1.875rem,.625rem + 2.348vw,2.875rem)/1 var(--titulo);letter-spacing:-.035em;padding:0 6px}
+.cartao-n b{font-weight:600}
+.cartao p:not(.cartao-n){padding:0 6px;color:var(--suave);font-size:1rem;line-height:1.4}
+/* o link do cartão "800+ pessoas" para a página Trabalhe conosco */
+.cartao-link{justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0 6px;color:var(--verde);font:600 1rem/1.2 var(--titulo);text-decoration:none}
+.cartao-link:hover{text-decoration:underline;text-underline-offset:4px}
+.cartao-link .seta{transition:transform .2s}.cartao-link:hover .seta{transform:translateX(3px)}
+.tamanho-area{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:22px;padding:18px 6px 0;border-top:1px solid var(--linha);font:500 clamp(1.0625rem,.3542rem + 1.022vw,1.3125rem)/1.35 var(--titulo);letter-spacing:-.01em}
+@media (min-width:600px){.cartoes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1100px){.cartoes{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.anima .cartao{opacity:0;transform:translateY(56px);transition:opacity .7s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.anima .tamanho.visto .cartao{opacity:1;transform:none}
+.anima .tamanho.visto .cartao:nth-child(2){transition-delay:.12s}
+.anima .tamanho.visto .cartao:nth-child(3){transition-delay:.24s}
+.anima .tamanho.visto .cartao:nth-child(4){transition-delay:.36s}
+
+/* ==================== 4. OS PRODUTOS: o índice, em branco ==================== */
+.indice{position:relative;padding:clamp(72px,10vw,150px) 0 clamp(72px,10vw,150px);border-top:1px solid var(--linha)}
+.ind-cab{padding:0 var(--m) clamp(28px,4vw,52px);display:grid;gap:18px}
+.ind-lista{list-style:none;padding:0;border-top:1px solid var(--tinta)}
+/* os três grupos: Corte e dobra, Estruturas armadas, Produtos standard; o nome do grupo em caixa alta, a lista logo abaixo */
+.ind-gtit{padding:clamp(34px,4.4vw,64px) var(--m) 14px;font:600 clamp(.875rem,.2917rem + .834vw,1.0625rem)/1.2 var(--titulo);letter-spacing:.14em;text-transform:uppercase;color:var(--verde)}
+.ind-obra+.ind-grupo .ind-gtit{padding-top:4px}
+.ind-gdesc{padding:0 var(--m) 18px;max-width:calc(62ch + 2 * var(--m));font-size:clamp(1rem,.3333rem + .899vw,1.1875rem);line-height:1.45;color:var(--suave)}
+.ind-lista li{border-bottom:1px solid var(--linha)}
+.ind-lista a{display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;align-items:baseline;gap:4px 12px;padding:14px var(--m);color:inherit;text-decoration:none;transition:background .2s,padding .25s}
+.ind-n{font:500 .875rem/1 var(--titulo);color:var(--suave)}
+.ind-nome{font:500 clamp(1.625rem,.5417rem + 3.631vw,4rem)/1.02 var(--titulo);letter-spacing:-.035em}
+.ind-tipo{font:600 .75rem/1.2 var(--titulo);letter-spacing:.14em;text-transform:uppercase;color:var(--suave)}
+.ind-lista a:hover,.ind-lista a:focus-visible{background:var(--cinza);padding-left:calc(var(--m) + 10px)}
+.ind-foto{display:none}
+.ind-lista li.aberto .ind-foto{display:block;width:calc(100% - 2 * var(--m));margin:0 var(--m) 14px;aspect-ratio:16/10;object-fit:cover}
+.ind-lista li.aberto a{background:var(--cinza)}
+.ind-lista li.aberto .ind-tipo::after{content:" · toque de novo para abrir"}
+.ind-flutua{position:fixed;left:0;top:0;width:340px;height:226px;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .15s;z-index:15;box-shadow:0 24px 60px rgba(0,0,0,.25)}
+.ind-flutua.on{opacity:1}
+@media (max-width:599px){.ind-lista a{grid-template-columns:2.2em minmax(0,1fr)}.ind-tipo{grid-column:2}}
+/* a chamada da obra por dentro: no celular a foto em cima e o texto embaixo; no computador o texto à esquerda e a foto inteira
+   (16:9, sem corte, para os cinco números ficarem em cima das paradas) à direita. O bloco inteiro é um link só. */
+.ind-obra{display:grid;margin:0 var(--m) clamp(28px,4vw,52px);background:var(--noite);color:#fff;text-decoration:none}
+.ind-obra-foto{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;order:-1}
+.ind-obra-cena{position:absolute;inset:0;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.ind-obra-cena img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ind-obra:hover .ind-obra-cena,.ind-obra:focus-visible .ind-obra-cena{transform:scale(1.035)}
+.ind-obra-cena i{position:absolute;width:clamp(24px,2.5vw,38px);aspect-ratio:1;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:50%;background:var(--amarelo);color:var(--noite);font:700 clamp(.75rem,.25rem + .879vw,1.0625rem)/1 var(--titulo);font-style:normal;box-shadow:0 0 0 4px rgb(var(--amarelo-rgb)/.28),0 4px 14px rgba(0,0,0,.45)}
+.ind-obra-cena .n1{left:70%;top:74%}.ind-obra-cena .n2{left:13%;top:50%}.ind-obra-cena .n3{left:40%;top:47%}.ind-obra-cena .n4{left:40%;top:27%}.ind-obra-cena .n5{left:54%;top:58%}
+.ind-obra-txt{display:grid;gap:14px;align-content:center;justify-items:start;padding:24px 18px 26px}
+.ind-obra .rot{color:var(--amarelo)}
+.ind-obra .rot::before{background:var(--amarelo)}
+.ind-obra-tit{font:500 clamp(1.75rem,.5833rem + 2.521vw,3.125rem)/1.03 var(--titulo);letter-spacing:-.035em}
+.ind-obra-tit .ponto{color:var(--amarelo)}
+.ind-obra-leg{font-size:clamp(1rem,.3333rem + .899vw,1.1875rem);line-height:1.45;color:#DCE4DC;max-width:36ch}
+.ind-obra-ir{display:inline-flex;align-items:center;gap:.6em;min-height:52px;margin-top:6px;padding:0 24px;background:var(--amarelo);color:var(--noite);font:600 1.0625rem/1 var(--titulo)}
+.ind-obra-ir::after{content:"";flex:none;width:1.05em;height:.75em;background:currentColor;-webkit-mask:var(--seta) center/contain no-repeat;mask:var(--seta) center/contain no-repeat;transition:transform .2s}   /* a seta desenhada */
+@media (forced-colors:active){.ind-obra-ir{border:1.5px solid ButtonText}.ind-obra-ir::after{forced-color-adjust:none;background:LinkText}}
+.ind-obra:hover .ind-obra-ir::after{transform:translateX(4px)}
+@media (min-width:1100px){
+  .ind-obra{grid-template-columns:minmax(0,5fr) minmax(0,8fr)}
+  .ind-obra-foto{order:0;align-self:center}
+  .ind-obra-txt{padding:clamp(24px,3vw,48px)}
+}
+
+/* ==================== 5. A HISTÓRIA, em verde-escuro ==================== */
+.historia{--fundo:var(--noite);padding-bottom:clamp(72px,10vw,150px)}
+.historia .rot{color:#A9BBAE}
+.historia .janela-foto{background:#14301D}
+.historia .janela.cheia .janela-texto{color:#fff}
+.tempo{list-style:none;padding:clamp(48px,7vw,96px) var(--m) 0;display:grid;gap:0}
+.tempo li{display:grid;gap:8px;padding:22px 0;border-top:1px solid rgba(255,255,255,.18)}
+.tempo b{font:600 clamp(2.5rem,.8333rem + 4.167vw,5rem)/1 var(--titulo);letter-spacing:-.04em}
+.tempo span{color:#C9D3CB;max-width:30em}
+@media (min-width:900px){.tempo{grid-template-columns:repeat(3,minmax(0,1fr));gap:3vw}}
+.parede{margin:clamp(56px,8vw,120px) var(--m) 0;display:grid;gap:22px}
+.parede img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}   /* a foto do time */
+.parede figcaption{display:grid;gap:14px;align-content:end}
+@media (min-width:900px){.parede{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:4vw;align-items:end}}
+
+/* ==================== 6. O BLOG ==================== */
+.blog{padding:clamp(72px,10vw,150px) var(--m)}
+.blog-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:22px;margin-bottom:clamp(28px,4vw,56px)}
+.blog-cab>div{display:grid;gap:16px}
+.blog-lista{list-style:none;padding:0;display:grid;gap:28px}
+.blog-lista a{display:grid;gap:12px;text-decoration:none;color:inherit}
+.blog-lista img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .5s}
+.blog-lista li{overflow:hidden}
+.blog-lista a:hover img{transform:scale(1.03)}
+.blog-lista a:hover h3{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+@media (min-width:760px){.blog-lista{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}}
+
+/* ==================== 7. O FECHO: o desenho dele está em padrao.css ==================== */
+main+.rodape{border-top:1px solid rgba(255,255,255,.1)}
+
+/* o que surge ao entrar na tela: só sobe um pouco (nada de girar nem pular) */
+.anima .surge{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.anima .surge.visto{opacity:1;transform:none}
+
+/* impressão: as janelas (2,4 telas presas cada uma, com a foto numa janelinha) viram título, foto inteira e legenda,
+   um embaixo do outro, em letra escura no papel. No fim da folha, para valer sobre as regras de tela e as de movimento reduzido */
+@media print{
+  .janela{height:auto}
+  .janela-tela,.janela.cheia .janela-tela{position:relative;height:auto;min-height:0;overflow:visible;background:none;display:block;padding:24px var(--m)}
+  .janela-texto,.janela-hist .janela-texto,#marca .janela-texto{position:static;margin-bottom:16px}
+  .janela-texto,.janela-texto .rot,.janela.cheia .janela-texto,.janela.cheia .janela-texto .rot{color:var(--tinta)}
+  .janela .janela-foto,.janela-hist .janela-foto,#marca .janela-foto{position:relative;inset:auto;clip-path:none!important;background:none}   /* o recorte vem do script, escrito na própria foto */
+  .anima .porta,.anima .cartao{opacity:1!important;transform:none!important}   /* as portas e os cartões que surgem ao rolar */
+  .janela-foto img{height:auto;max-height:55vh}
+  .janela-foto::after{display:none}
+  .janela-legenda,.janela-hist .janela-legenda,#marca .janela-legenda{position:static;margin-top:8px;opacity:1;color:var(--suave);text-shadow:none}
+  /* a da História fica no bloco escuro, que sai com o fundo: letra clara */
+  .escuro .janela-texto,.escuro .janela-texto .rot,.escuro .janela.cheia .janela-texto,.escuro .janela.cheia .janela-texto .rot{color:#fff}
+  .escuro .janela-hist .janela-legenda{color:#B9C4BC}
+  .ind-obra{-webkit-print-color-adjust:exact;print-color-adjust:exact}   /* o cartão da obra sai com o fundo verde, como os blocos escuros */
+}

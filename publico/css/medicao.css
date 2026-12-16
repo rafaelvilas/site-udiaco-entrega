@@ -1,0 +1,31 @@
+/* O aviso de cookies: cartão branco no canto, com as letras e as cores do padrao.css. Os dois botões são iguais de propósito (a ANPD
+   desaconselha dar mais destaque ao "aceitar"). No computador fica à direita: à esquerda, cobria o botão de pedir orçamento. Fica abaixo
+   do menu (50) e da barra do celular (45), e não cobre nenhum dos dois. Quem monta o cartão é o js/medicao.js. */
+.cookies{position:fixed;z-index:44;right:max(16px,env(safe-area-inset-right,0px));bottom:16px;width:min(400px,calc(100vw - 32px));max-height:calc(100dvh - var(--nav) - 32px);overflow-y:auto;padding:18px 20px 12px;background:#fff;color:var(--tinta);box-shadow:0 0 0 1px var(--linha),0 10px 30px rgba(0,0,0,.14);font-size:1rem;line-height:1.4}
+.cookies-tit{font:600 1.125rem/1.2 var(--titulo);letter-spacing:-.015em}
+.cookies-tit:focus{outline:none}
+.cookies-txt{margin-top:6px;color:var(--suave);font-size:.9375rem}
+.cookies-botoes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.cookies-btn{min-height:44px;padding:0 16px;border:0;background:transparent;color:var(--tinta);box-shadow:inset 0 0 0 1.5px var(--tinta);font:600 1rem/1 var(--titulo)}
+.cookies-btn:hover{background:var(--tinta);color:#fff}
+.cookies-pe{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:4px}
+.cookies-pe a,.cookies-link{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--suave);font:500 .9375rem/1 var(--texto);text-decoration:underline;text-underline-offset:3px}
+.cookies-pe a:hover,.cookies-link:hover{color:var(--verde)}
+.cookies-opcoes{display:grid;gap:12px;padding:12px 0 8px;border-top:1px solid var(--linha)}
+.cookies-op{display:grid;grid-template-columns:24px 1fr;gap:10px;font-size:.9375rem;color:var(--suave);cursor:pointer}
+.cookies-op b{color:var(--tinta);font-weight:600}
+.cookies-op input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--verde)}
+.rodape [data-cookies]{justify-self:start;padding:0;border:0;background:none;color:#fff;font:inherit;min-height:34px}
+.rodape [data-cookies]:hover{text-decoration:underline}
+@media (max-width:999px){
+  .cookies{left:8px;right:8px;width:auto;padding:14px 16px 6px;max-height:calc(100dvh - var(--nav) - 72px)}
+  body:has(.baixo) .cookies{bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+  .rodape [data-cookies]{min-height:44px}
+}
+/* na obra: acima da régua das paradas, à esquerda no computador (à direita ficam o caminhão e a ficha); com a ficha aberta, ele espera */
+.ob-pag .cookies{bottom:calc(80px + env(safe-area-inset-bottom,0px));max-height:calc(100dvh - var(--nav) - 96px)}
+@media (min-width:1000px){.ob-pag .cookies{left:16px;right:auto}}
+body:has(.ob-ficha:not([hidden])) .cookies{display:none}
+@media (max-height:480px) and (orientation:landscape){body:has(.baixo) .cookies{bottom:8px}}   /* ali a barra do celular some */
+@media (forced-colors:active){.cookies,.cookies-btn{border:1.5px solid ButtonText}}
+@media print{.cookies{display:none}}

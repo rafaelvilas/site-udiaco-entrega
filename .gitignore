@@ -1,0 +1,28 @@
+# Gerado pela montagem (npm run montar). Nunca se edita nem se guarda.
+pronto/
+.previa/
+node_modules/
+wrangler.json
+hospedagem/vercel/vercel.json
+
+# Senha nunca entra aqui.
+.env
+.env.*
+.dev.vars
+.wrangler/
+.vercel/
+
+# Os documentos internos entram em guias/internos, pelo npm run criar-repositorio. O .zip em que vieram, e a pasta descompactada dele, nunca.
+documentos-internos*.zip
+documentos-internos*/
+
+# O que o Claude anota só para este computador.
+*.log
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md
+
+# Sobras do computador
+.DS_Store
+Thumbs.db
+desktop.ini

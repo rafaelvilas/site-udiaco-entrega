@@ -1,0 +1,85 @@
+<!-- O formulário do currículo. Só entra na página quando conteudo/contatos.json diz para onde mandar (curriculo.envio); enquanto não diz,
+     entra o candidatura-por-telefone.html. Com JavaScript, o trabalhe.js confere os campos e envia sem sair da página (foto grande é reduzida
+     antes); sem JavaScript, o próprio formulário envia, e o servidor devolve a pessoa a #enviado ou #nao-enviado.
+     data-medicao="depois": os programas de medição leem campos de formulário sozinhos, então só entram depois de o currículo ser enviado. -->
+<section class="tc-enviar" id="enviar" aria-labelledby="t-enviar">
+  <div class="tc-cab tc-enviar-cab">
+    <p class="rot">Mandar o currículo</p>
+    <h2 class="h-l" id="t-enviar">Venha construir com a gente<span class="ponto">.</span></h2>
+    <p class="tc-apoio">Preencha, anexe o currículo e escolha a vaga. Se não houver vaga para você agora, escolha o banco de talentos.</p>
+    <div class="tc-privacidade" id="tcAviso">
+      <h3>Aviso de privacidade</h3>
+      <p>O seu currículo e os seus dados vão só para o RH da Udiaço e são usados só para seleção de vagas. Ficam guardados por até 12 meses, no banco de talentos, e depois são apagados. Para pedir que sejam apagados antes, ligue para a matriz: <a href="{{contatos.ligar}}" data-unidade="{{contatos.unidadeDoTelefone}}">{{contatos.telefone}}</a>.</p>
+    </div>
+  </div>
+
+  <div class="tc-form-caixa">
+    <div class="tc-retorno tc-ok" id="enviado" tabindex="-1">
+      <h3 class="h-s">Recebemos o seu currículo.</h3>
+      <p>Ele foi para o RH da Udiaço. Se o seu perfil combinar com uma vaga, o RH pode chamar você pelo celular que você informou.</p>
+    </div>
+    <div class="tc-retorno tc-falha" id="nao-enviado" tabindex="-1">
+      <h3 class="h-s">O currículo não foi enviado.</h3>
+      <p>Algo deu errado no envio. Confira os campos e tente de novo, ou ligue para a matriz, <a href="{{contatos.ligar}}" data-unidade="{{contatos.unidadeDoTelefone}}">{{contatos.telefone}}</a>, e peça o contato do RH.</p>
+    </div>
+
+    <form class="tc-form" id="tcForm" method="post" enctype="multipart/form-data" action="{{contatos.envioDoCurriculo}}" data-medicao="depois">
+      <p class="tc-nota tc-obrig">Todos os campos são obrigatórios, menos os marcados como opcionais.</p>
+      <div class="tc-campos">
+        <div class="tc-campo tc-largo">
+          <label for="tcNome">Nome completo</label>
+          <input id="tcNome" name="nome" type="text" autocomplete="name" maxlength="120" required aria-describedby="tcNomeErro">
+          <p class="tc-erro" id="tcNomeErro" hidden></p>
+        </div>
+        <div class="tc-campo">
+          <label for="tcCelular">Celular, com DDD</label>
+          <input id="tcCelular" name="celular" type="tel" autocomplete="tel-national" inputmode="tel" maxlength="20" placeholder="(11) 90000-0000" required aria-describedby="tcCelularErro">
+          <p class="tc-erro" id="tcCelularErro" hidden></p>
+        </div>
+        <div class="tc-campo">
+          <label for="tcEmail">E-mail <span class="tc-opc">(opcional)</span></label>
+          <input id="tcEmail" name="email" type="email" autocomplete="email" maxlength="120" aria-describedby="tcEmailErro">
+          <p class="tc-erro" id="tcEmailErro" hidden></p>
+        </div>
+        <div class="tc-campo">
+          <label for="tcUnidade">Unidade mais perto de você</label>
+          <select id="tcUnidade" name="unidade" required aria-describedby="tcUnidadeErro">
+            <option value="">Escolha a unidade</option>{{vagas.opcoesDeUnidade}}
+          </select>
+          <p class="tc-erro" id="tcUnidadeErro" hidden></p>
+        </div>
+        <div class="tc-campo">
+          <label for="tcVaga">Vaga</label>
+          <select id="tcVaga" name="vaga" required aria-describedby="tcVagaErro">
+            <option value="">Escolha a vaga</option>{{vagas.opcoesDeVaga}}
+          </select>
+          <p class="tc-erro" id="tcVagaErro" hidden></p>
+        </div>
+        <div class="tc-campo tc-largo">
+          <label for="tcCurriculo">Currículo</label>
+          <input id="tcCurriculo" name="curriculo" type="file" required accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/jpeg,image/png" aria-describedby="tcCurriculoDica tcCurriculoErro">
+          <p class="tc-dica" id="tcCurriculoDica">PDF, Word (DOC ou DOCX) ou foto (JPG ou PNG), até 5 MB. No celular, dá para tirar a foto do currículo na hora: foto grande é reduzida antes do envio.</p>
+          <p class="tc-erro" id="tcCurriculoErro" hidden></p>
+        </div>
+        <div class="tc-campo tc-largo">
+          <label for="tcMensagem">Mensagem <span class="tc-opc">(opcional)</span></label>
+          <textarea id="tcMensagem" name="mensagem" rows="4" maxlength="1000" aria-describedby="tcMensagemDica"></textarea>
+          <p class="tc-dica" id="tcMensagemDica">Até 1.000 letras. Por exemplo: a sua experiência ou o horário em que prefere ser chamado.</p>
+        </div>
+        <!-- Contra robôs: um campo que a pessoa não vê; quem o preenche é robô, e o servidor descarta. -->
+        <div class="tc-mel" aria-hidden="true">
+          <label for="tcConfirma">Não preencha este campo</label>
+          <input id="tcConfirma" name="confirma_x7" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <input type="hidden" name="tempo" id="tcTempo" value="">
+        <div class="tc-campo tc-largo tc-aceite">
+          <input id="tcAceite" name="aceite" type="checkbox" value="sim" required aria-describedby="tcAviso tcAceiteErro">
+          <label for="tcAceite">Li o aviso de privacidade e autorizo a Udiaço a usar os meus dados só para seleção de vagas.</label>
+          <p class="tc-erro" id="tcAceiteErro" hidden></p>
+        </div>
+      </div>
+      <button class="btn tc-botao" type="submit" id="tcBotao">Enviar o currículo</button>
+      <div class="tc-resposta" id="tcResposta" role="status" tabindex="-1" hidden></div>
+    </form>
+  </div>
+</section>

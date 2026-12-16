@@ -1,0 +1,21 @@
+# A cada envio, em qualquer ramo, o GitHub monta o site do zero e confere: é o mesmo npm run conferir do computador.
+name: Conferir
+on:
+  push:
+permissions:
+  contents: read
+jobs:
+  conferir:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      # com a história inteira: é por ela que o conferir sabe quais tamanhos de uma foto ficaram para trás
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm run conferir

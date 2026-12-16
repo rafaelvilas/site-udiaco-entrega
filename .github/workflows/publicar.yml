@@ -1,0 +1,84 @@
+# Publica o site quando o ramo main muda. O ramo rascunho publica só um endereço de prova (na Cloudflare e na Vercel), para olhar
+# antes.
+# Enquanto a variável HOSPEDAGEM do repositório não existir, nada acontece. Fica em Settings, Secrets and variables, Actions:
+#   aba Variables   HOSPEDAGEM: cloudflare, vercel ou sftp
+#   aba Secrets     na Cloudflare: CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID
+#                   na Vercel: VERCEL_TOKEN (a chave), VERCEL_ORG_ID (o Team ID) e VERCEL_PROJECT_ID (o Project ID)
+#                   por SFTP: SFTP_CHAVE (a chave privada), SFTP_SERVIDOR, SFTP_USUARIO, SFTP_PASTA e SFTP_IMPRESSAO (a linha que o comando
+#                   "ssh-keyscan servidor" mostra, conferida com quem cuida do servidor)
+#   aba Variables   se precisar: ENDERECO_DE_PROVA (onde o site abre antes da troca, por SFTP e na Vercel) e, por SFTP, SFTP_PORTA (sem ela, 22)
+name: Publicar
+on:
+  push:
+    branches: [main, rascunho]
+  workflow_dispatch:
+permissions:
+  contents: write # só para pôr a etiqueta no-ar/ na versão publicada
+  statuses: write # só para anotar na versão o endereço em que ela abre
+concurrency:
+  group: publicar-${{ github.ref_name }} # uma publicação por vez, e nenhuma é cortada no meio
+  cancel-in-progress: false
+jobs:
+  publicar:
+    if: ((vars.HOSPEDAGEM == 'cloudflare' || vars.HOSPEDAGEM == 'vercel') && (github.ref_name == 'main' || github.ref_name == 'rascunho')) || (vars.HOSPEDAGEM == 'sftp' && github.ref_name == 'main')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Conferir
+        run: npm run conferir
+      - name: Instalar o programa da Cloudflare
+        if: vars.HOSPEDAGEM == 'cloudflare'
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Instalar o programa da Vercel
+        if: vars.HOSPEDAGEM == 'vercel'
+        run: npm ci --prefix hospedagem/vercel --ignore-scripts --no-audit --no-fund
+      - name: Publicar
+        id: publicar
+        run: node ferramentas/publicar-pelo-github.mjs
+        env:
+          RAMO: ${{ github.ref_name }}
+          HOSPEDAGEM: ${{ vars.HOSPEDAGEM }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          SFTP_CHAVE: ${{ secrets.SFTP_CHAVE }}
+          SFTP_SERVIDOR: ${{ secrets.SFTP_SERVIDOR }}
+          SFTP_USUARIO: ${{ secrets.SFTP_USUARIO }}
+          SFTP_PASTA: ${{ secrets.SFTP_PASTA }}
+          SFTP_IMPRESSAO: ${{ secrets.SFTP_IMPRESSAO }}
+          SFTP_PORTA: ${{ vars.SFTP_PORTA }}
+          ENDERECO_DE_PROVA: ${{ vars.ENDERECO_DE_PROVA }}
+      # é daqui que o npm run guardar e o npm run publicar leem o endereço, para mostrar à pessoa
+      - name: Anotar o endereço
+        if: steps.publicar.outputs.endereco != ''
+        continue-on-error: true
+        run: gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" -f state=success -f "context=endereco/$GITHUB_REF_NAME" -f "target_url=$ENDERECO" --silent
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ENDERECO: ${{ steps.publicar.outputs.endereco }}
+      - name: Conferir no ar
+        id: no-ar
+        if: steps.publicar.outputs.endereco != ''
+        run: npm run conferir-no-ar -- "$ENDERECO" --espera 180
+        env:
+          ENDERECO: ${{ steps.publicar.outputs.endereco }}
+      # a etiqueta diz que versão estava no ar em cada momento: é por ela que se acha para onde voltar. O passo de cima também falha quando a
+      # versão está certa e falta um ajuste no painel da hospedagem: a etiqueta é posta assim mesmo
+      - name: Marcar a versão que está no ar
+        if: ${{ !cancelled() && github.ref_name == 'main' && steps.no-ar.outputs.conferido == 'sim' }}
+        run: |
+          etiqueta="no-ar/$(node -p "new Date().toLocaleString('sv', { timeZone: 'America/Sao_Paulo' }).slice(0, 16).replace(' ', '-').replace(':', '')")"
+          gh api "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/tags/$etiqueta" -f "sha=$GITHUB_SHA" --silent
+          echo "Conferido no ar, e marcado com a etiqueta $etiqueta." >> "$GITHUB_STEP_SUMMARY"
+        env:
+          GH_TOKEN: ${{ github.token }}

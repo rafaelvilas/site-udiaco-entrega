@@ -1,0 +1,129 @@
+/* A ABERTURA DA PÁGINA INICIAL.
+   Um palco só, preso na tela por 5,05 telas de rolagem: o caminhão (quadros do vídeo) → a frase digitada pela rolagem → o caminhão vira
+   pontos → a máquina do tubulão solda → os pontos viram as linhas do desenho → a foto da armação por um instante → a prancha do projeto com
+   cotas e rótulos. Classes com "en-" na frente, para não cruzar com o resto da página. O movimento está em js/entrada.js.
+   O padrão desta folha é a ABERTURA PARADA (uma tela, o primeiro quadro do caminhão, a frase inteira, a frase 2 e o botão à vista): é o
+   que vê quem tem "reduzir movimento" e quem ficou sem o script. O filme só existe com a classe "en-viva" no <html>, que o js/abertura.js
+   põe antes da primeira pintura (e tira se o js/entrada.js não montar). */
+.en-entrada{position:relative;background:var(--noite);color:#fff}
+.en-palco{position:relative;height:100vh;height:100svh;overflow:hidden}
+.en-viva .en-entrada{height:605vh}
+.en-viva .en-palco{position:sticky;top:0}
+/* o quadro parado é o 1º quadro do filme, o mesmo que a página inicial já pede de antemão (as mesmas condições de tela do preload) */
+.en-cena{position:absolute;inset:0;background:var(--noite) url(/entrada/q2m/0001.webp) 50% 40%/cover no-repeat}
+/* pela posição da tela, como o preload da página inicial e o js/entrada.js */
+@media (orientation:landscape){.en-cena{background-image:url(/entrada/q2/0001.webp);background-position:85% 55%}}
+.en-viva .en-cena{background-image:none;will-change:clip-path,transform,filter}   /* no filme, a cena nasce da linha amarela (entrada.js) */
+.en-cena canvas{position:absolute;inset:0;width:100%;height:100%}
+.en-tinta{position:absolute;inset:0;background:#2E7A47;mix-blend-mode:multiply;pointer-events:none;opacity:0}
+.en-viva .en-tinta{opacity:1}
+.en-linha{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:var(--amarelo);transform:scaleX(0)}
+.en-veu{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(11,38,20,.72) 0%,rgba(11,38,20,.25) 38%,rgba(11,38,20,0) 55%,rgba(11,38,20,0) 70%,rgba(11,38,20,.45) 100%)}
+.en-viva .en-veu{opacity:0}
+/* parada, a frase 2 e o botão ficam sobre o para-choque e os faróis acesos: o pé da imagem escurece mais, para a frase se ler */
+html:not(.en-viva) .en-veu{background:linear-gradient(180deg,rgba(11,38,20,.72) 0%,rgba(11,38,20,.25) 38%,rgba(11,38,20,0) 50%,rgba(11,38,20,.45) 66%,rgba(11,38,20,.86) 100%)}
+.en-maquina{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+.en-pontos{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* os textos ficam acima do desenho, dos pontos e da linha (z-index 3): no HTML eles vêm antes do desenho, na ordem de leitura */
+.en-frase{position:absolute;z-index:3;left:0;right:0;top:calc(var(--nav) + clamp(28px,7vh,80px));margin:0;text-align:center;padding:0 20px;
+  font:430 clamp(38px,6.2vw,92px)/1.02 var(--titulo);letter-spacing:-.025em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.en-viva .en-frase{text-shadow:none}
+.en-g{font:inherit}
+html:not(.en-viva) .en-g{background:linear-gradient(var(--amarelo),var(--amarelo)) 0 92%/100% .07em no-repeat}   /* o grifo, parado */
+.en-viva .en-frase .l{opacity:0}
+.en-viva .en-frase .l.on{opacity:1}
+.en-viva .en-frase .l.nova{color:var(--amarelo)}
+.en-viva .en-frase .l.off{opacity:0}
+.en-grifo{position:absolute;height:.07em;background:var(--amarelo);transform-origin:0 50%;transform:scaleX(0)}
+.en-baixo{position:absolute;z-index:3;left:0;right:0;bottom:clamp(40px,10vh,110px);display:grid;justify-items:center;gap:22px;padding:0 20px;text-align:center}
+.en-frase2{margin:0;font:430 clamp(24px,3.4vw,48px)/1.1 var(--titulo);letter-spacing:-.015em;text-shadow:0 2px 18px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.5)}
+.en-viva .en-frase2 .p{display:inline-block;opacity:0;transform:translateY(.4em);transition:opacity .7s cubic-bezier(.52,0,0,1),transform .7s cubic-bezier(.52,0,0,1)}
+.en-viva .en-frase2 .p.on{opacity:1;transform:none}
+.en-btn{background:var(--amarelo);color:var(--tinta);transition:opacity .5s,visibility .5s,background .2s}
+.en-btn:hover{background:#fff}
+.en-viva .en-btn{opacity:0;visibility:hidden}
+.en-viva .en-btn.on{opacity:1;visibility:visible}
+.en-rolar{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font:500 12px/1 var(--titulo);letter-spacing:.2em;text-transform:uppercase;opacity:0;transition:opacity .5s;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+
+/* a prancha do projeto e o desenho (nascem por baixo dos pontos) */
+.en-prancha{position:absolute;inset:0;opacity:0;background-color:#0A2E1A;
+  background-image:linear-gradient(rgb(var(--amarelo-rgb)/.07) 1px,transparent 1px),linear-gradient(90deg,rgb(var(--amarelo-rgb)/.07) 1px,transparent 1px),
+    linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+.en-quadro{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:min(100vw,110vh);aspect-ratio:1200/798;opacity:0}
+.en-quadro img,.en-quadro svg{position:absolute;inset:0;width:100%;height:100%}
+.en-quadro img{object-fit:cover;opacity:0;   /* bordas que somem */
+  -webkit-mask-image:radial-gradient(ellipse 58% 60% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 58% 60% at 50% 50%,#000 55%,transparent 100%)}
+.en-traco{fill:none;stroke:var(--amarelo);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.en-cota{fill:none;stroke:#fff;stroke-width:1.5;opacity:0}
+.en-rotulo{fill:#fff;font:500 22px var(--titulo);letter-spacing:.02em;opacity:0}
+.en-rotulo.peq{font-size:17px;fill:rgba(255,255,255,.85)}
+.en-pecas{display:none}
+.en-legenda{position:absolute;z-index:3;left:0;right:0;top:calc(var(--nav) + clamp(28px,7vh,80px));margin:0;text-align:center;padding:0 20px;
+  font:430 clamp(26px,3.6vw,52px)/1.1 var(--titulo);letter-spacing:-.015em;opacity:0}
+/* do desenho escuro para o branco de "Corte e dobra tem marca": um fundido curto, em vez do corte seco. O branco chega aos 82%, antes de
+   a aba branca da seção seguinte encostar (senão ela aparecia como um trapézio meio visível); as paradas do meio seguem verdes, sem faixa
+   cinza. */
+.en-fundido{height:36vh;background:linear-gradient(180deg,var(--noite) 0%,#1F452B 28%,#A3B3A8 58%,#fff 82%)}
+
+/* enquanto a abertura roda, o menu espera (js/entrada.js o traz aos 2 s) */
+.en-montando .menu{opacity:0;visibility:hidden}
+.en-entrada :focus-visible{outline-color:var(--amarelo)}
+
+/* no celular e no tablet, a barra de baixo (Mandar o projeto / WhatsApp / Ligar, 56 px) não pode cobrir o botão nem o "role" */
+@media (max-width:999px){
+  .en-baixo{bottom:calc(56px + clamp(24px,5vh,48px))}
+  .en-rolar{bottom:76px}
+}
+@media (max-width:767px){
+  .en-frase{font-size:clamp(30px,9.2vw,44px)}
+  .en-frase br{display:none}
+  .en-legenda{font-size:clamp(22px,6.4vw,30px)}
+  .en-quadro{width:120vw;top:44%}   /* 120vw: os ganchos das pontas cabem na tela */
+  .en-traco{stroke-width:6}
+  .en-rotulo,.en-cota{display:none}
+  /* a lista N1/N2 vai dentro do bloco de baixo, logo acima da frase 2: solta pela tela, ela caía por cima da frase em celulares de
+     550 a 760 px de altura útil. Só no filme: na abertura parada não há desenho */
+  .en-viva .en-pecas{display:block;width:max-content;max-width:100%;margin-left:auto;margin-right:auto;opacity:0;margin-bottom:-8px;font:400 16px/1.5 var(--titulo);color:rgba(255,255,255,.85);text-align:left;text-shadow:0 1px 8px rgba(0,0,0,.6)}   /* um bloco centrado, linhas alinhadas */
+  .en-pecas b{color:var(--amarelo);font-weight:600;margin-right:6px}
+}
+@media (prefers-reduced-motion:reduce){.en-frase2 .p,.en-btn{transition:none}}
+/* parada, a legenda e o desenho ficam invisíveis: some também para o leitor de tela */
+html:not(.en-viva) .en-legenda,html:not(.en-viva) .en-quadro{visibility:hidden}
+/* parada, em tela baixa (celular deitado), a frase de cima e a de baixo quase se tocavam (no Safari, com as barras,
+   se encavalavam): as duas descem para o fluxo, uma embaixo da outra, e o palco cresce se precisar */
+@media (max-height:500px){
+  html:not(.en-viva) .en-palco{height:auto;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,5vh,28px);padding:calc(var(--nav) + 14px) 0 80px}
+  html:not(.en-viva) .en-frase,html:not(.en-viva) .en-baixo{position:relative;top:auto;bottom:auto}
+  html:not(.en-viva) .en-baixo{gap:14px}
+}
+/* celular deitado: a barra de baixo some (padrao.css), e o bloco de baixo não precisa mais deixar a folga dela */
+@media (max-height:480px) and (orientation:landscape){.en-baixo{bottom:clamp(20px,6vh,40px)}html:not(.en-viva) .en-palco{padding-bottom:24px}}
+/* o filme em tela baixa (celular deitado, zoom de 200 a 400%): o desenho cabe pela altura, as letras diminuem,
+   e saem as cotas, os rótulos, a lista N1/N2 e a legenda de cima, que caíam sobre o desenho e a frase 2 */
+@media (max-height:480px){
+  .en-viva .en-frase{font-size:clamp(22px,8.5vh,40px);top:calc(var(--nav) + 12px)}
+  .en-viva .en-frase br{display:none}
+  .en-viva .en-quadro{width:min(62vw,80vh);top:44%}
+  .en-viva .en-rotulo,.en-viva .en-cota,.en-viva .en-pecas{display:none}
+  .en-viva .en-legenda{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* só da vista: o leitor de tela lê */
+  .en-viva .en-frase2{font-size:clamp(16px,5vh,22px)}
+  .en-viva .en-baixo{gap:10px}
+}
+/* alto contraste do Windows: o navegador põe uma placa atrás de cada linha de texto, e o Chrome a pinta
+   mesmo com todas as letras escondidas (visibility não resolve). As duas frases digitadas pela rolagem ficam fora
+   do recolorir: a de cima como no modo normal (letra clara com sombra sobre o filme); a de baixo, que aparece sobre a prancha (que o
+   sistema pinta com a cor de fundo dele), com a cor de texto do sistema. O resto da página segue as cores do sistema */
+@media (forced-colors:active){.en-viva .en-frase,.en-viva .en-frase2{forced-color-adjust:none}.en-viva .en-frase2{color:CanvasText;text-shadow:none}}
+/* no papel, a abertura vira um bloco de texto: a frase, a frase 2 e o botão, sem o filme (eram 5 telas presas e 14 folhas em branco) e
+   sem a foto. Fica no fim da folha, para valer sobre as regras de tela. As letras e palavras que o filme acende uma a uma saem todas acesas */
+@media print{
+  .en-entrada,.en-viva .en-entrada{height:auto;background:none;color:var(--tinta)}
+  .en-palco,.en-viva .en-palco{position:static;height:auto;overflow:visible;padding:28px 0 36px}
+  .en-cena,.en-veu,.en-maquina,.en-pontos,.en-prancha,.en-quadro,.en-pecas,.en-legenda,.en-linha,.en-grifo,#en-rolar{display:none}
+  .en-frase,.en-baixo{position:static;color:var(--tinta);text-shadow:none;text-align:left;justify-items:start;padding:0}
+  .en-frase2{text-shadow:none}
+  .en-frase .l,.en-frase2 .p{opacity:1!important;transform:none!important;color:inherit!important}
+  .en-btn{opacity:1!important;visibility:visible!important}
+}

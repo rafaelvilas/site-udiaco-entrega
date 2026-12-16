@@ -1,0 +1,37 @@
+{
+  "_leia": [
+    "O que vale para o blog inteiro. Os textos ficam em conteudo/blog/, um arquivo por texto; o nome do arquivo é o endereço do texto no site.",
+    "assuntos: os botões de filtro da lista. O id é o que se escreve em categoria, no cabeçalho de cada texto.",
+    "naInicial: os textos que aparecem na página inicial, escolhidos à mão. texto: o nome do arquivo em conteudo/blog, sem o .md. O título, a data, o assunto e a capa vêm do arquivo. Para mostrar outra coisa só ali, escreva titulo (um mais curto), rotulo (no lugar do assunto) ou foto (no lugar da capa).",
+    "etiqueta: o quadro Nesta obra, ao lado de cada texto. Um texto pode ter os seus, com pecas e como-vem no cabeçalho."
+  ],
+  "assuntos": [
+    { "id": "aco", "nome": "Aço e produtos" },
+    { "id": "obra", "nome": "Obra" },
+    { "id": "seguranca", "nome": "Segurança e ambiente" },
+    { "id": "mercado", "nome": "Mercado e tecnologia" },
+    { "id": "udiaco", "nome": "A Udiaço" }
+  ],
+  "naInicial": [
+    {
+      "texto": "como-aumentar-a-produtividade-na-obra-sem-contratar-mais-gente",
+      "rotulo": "Construção",
+      "foto": "projeto-analise"
+    },
+    {
+      "texto": "materiais-de-aco-para-obra",
+      "rotulo": "Aço para construção",
+      "foto": "mar-de-feixes"
+    },
+    {
+      "texto": "o-que-e-vergalhao-entenda-tudo-sobre-ca-25-ca-50-ca-60",
+      "titulo": "O que é vergalhão? CA-25, CA-50 e CA-60",
+      "rotulo": "Vergalhão",
+      "foto": "prod-vergalhoes"
+    }
+  ],
+  "etiqueta": {
+    "pecas": ["corte-e-dobra", "aco-armado", "vergalhoes"],
+    "comoVem": "Cortado e dobrado conforme o projeto, com etiqueta por peça. Sai de Carapicuíba na frota própria."
+  }
+}

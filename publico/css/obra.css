@@ -1,0 +1,132 @@
+/* "A obra por dentro": o passeio pela obra em fotos. Uma vista de cima (a obra inteira) e cinco
+   paradas; em cada parada a câmera desce até o lugar e a vista funde na foto de perto, com um ponto amarelo em cada produto.
+   Vem depois de padrao.css e produto.css (o menu, o fecho e o rodapé são os das outras páginas). O comportamento está em js/obra.js. */
+.ob-pag{background:var(--noite)}
+.ob-palco{position:relative;margin-top:var(--nav);height:calc(100vh - var(--nav));height:calc(100svh - var(--nav));min-height:560px;overflow:hidden;background:var(--noite);color:#fff}
+.ob-cena{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0;transition:transform 1.1s cubic-bezier(.6,0,.1,1);will-change:transform}
+.ob-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.ob-pontos{position:absolute;inset:0;transition:opacity .4s}
+.ob-perto{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .7s,visibility 0s .7s;scrollbar-width:none;overscroll-behavior-x:contain}
+.ob-perto::-webkit-scrollbar{display:none}
+.ob-perto.visivel{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .7s}
+.ob-perto.semfade,.ob-perto.semfade.visivel{transition:none}
+.ob-perto-cena{position:relative}
+.ob-perto-cena img{display:block;width:100%;height:100%;max-width:none}
+.de-perto .ob-cena .ob-pontos{opacity:0;visibility:hidden;pointer-events:none}
+.ob-veu{position:absolute;inset:0;/* só no alto, atrás do título: os pontos do meio e do pé da foto ficam com a cor cheia */background:linear-gradient(180deg,rgba(11,38,20,.72) 0,rgba(11,38,20,.3) 18%,transparent 32%);pointer-events:none}
+
+/* o título de cada parada, por cima da foto */
+.ob-cab{position:absolute;left:0;right:0;top:0;padding:clamp(16px,2.2vw,30px) var(--m) 0;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;pointer-events:none}
+/* "Voltar aos produtos": devolve a pessoa ao ponto do site de onde ela veio (obra.js) */
+.ob-sair{position:relative;pointer-events:auto;display:inline-flex;align-items:center;min-height:36px;margin:0 0 12px;padding:0 12px;border:1px solid rgba(255,255,255,.5);background:rgba(11,38,20,.55);color:#fff;font:600 .8125rem/1 var(--titulo);text-decoration:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ob-sair::after{content:"";position:absolute;inset:-5px 0}
+.ob-sair:hover{background:#fff;color:var(--noite)}
+.ob-rot{font:600 .8125rem/1.2 var(--titulo);letter-spacing:.14em;text-transform:uppercase;color:var(--amarelo)}
+.ob-titulo{font:600 clamp(1.625rem,.5417rem + 2.645vw,3.125rem)/1.04 var(--titulo);letter-spacing:-.03em;max-width:17ch;margin-top:10px;text-shadow:0 2px 20px rgba(0,0,0,.55);text-wrap:balance}
+.ob-legenda{max-width:44ch;margin-top:12px;font-size:clamp(1rem,.3333rem + .899vw,1.1875rem);line-height:1.45;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.9),0 1px 16px rgba(0,0,0,.85)}
+.ob-voltar{pointer-events:auto;flex:none;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border:1.5px solid rgba(255,255,255,.6);color:#fff;background:rgba(11,38,20,.55);font:600 .9375rem/1 var(--titulo);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ob-voltar:hover{background:#fff;color:var(--noite)}
+
+/* os pontos amarelos: na vista de cima levam a uma parada; na foto de perto abrem a ficha do produto */
+.ob-ponto{position:absolute;transform:translate(-50%,-50%) scale(var(--inv,1));width:48px;height:48px;padding:0;border:0;border-radius:50%;background:var(--amarelo);color:var(--tinta);font:700 1.125rem/1 var(--titulo);box-shadow:0 0 0 0 rgb(var(--amarelo-rgb)/.55),0 2px 10px rgba(0,0,0,.45);animation:ob-pulsa 2.4s infinite}
+.ob-ponto:hover,.ob-ponto.aberto{animation:none;box-shadow:0 0 0 8px rgb(var(--amarelo-rgb)/.35),0 2px 10px rgba(0,0,0,.45)}
+.ob-ponto:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.ob-ponto .nome{position:absolute;left:58px;top:50%;transform:translateY(-50%);white-space:nowrap;padding:7px 10px;background:rgba(11,38,20,.78);color:#fff;font:600 .9375rem/1 var(--titulo);pointer-events:none}
+.ob-ponto.esq .nome{left:auto;right:58px}
+.geral .ob-ponto{width:58px;height:58px;font-size:1.375rem}
+.geral .ob-ponto .nome{left:68px}.geral .ob-ponto.esq .nome{left:auto;right:68px}
+@keyframes ob-pulsa{0%{box-shadow:0 0 0 0 rgb(var(--amarelo-rgb)/.55),0 2px 10px rgba(0,0,0,.45)}70%{box-shadow:0 0 0 16px rgb(var(--amarelo-rgb)/0),0 2px 10px rgba(0,0,0,.45)}100%{box-shadow:0 0 0 0 rgb(var(--amarelo-rgb)/0),0 2px 10px rgba(0,0,0,.45)}}
+
+/* as setas e a régua das paradas */
+.ob-setas{position:absolute;left:var(--m);right:var(--m);bottom:86px;display:flex;justify-content:space-between;pointer-events:none}
+.ob-seta{pointer-events:auto;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;background:#fff;color:var(--tinta);border:0;font:600 1rem/1 var(--titulo)}
+.ob-seta:hover{background:var(--amarelo)}
+.ob-seta[hidden]{display:none}
+#prox{margin-left:auto}
+.ob-palco :focus-visible{outline-color:#fff}
+.ob-ficha :focus-visible{outline-color:var(--verde)}
+.ob-regua{position:absolute;left:0;right:0;bottom:0;display:flex;background:rgba(11,38,20,.94);border-top:1px solid rgba(255,255,255,.14)}
+.ob-regua button{flex:1;min-height:64px;border:0;background:none;color:#C9D3CB;font:600 .9375rem/1.2 var(--titulo);display:grid;justify-items:center;align-content:center;gap:5px;padding:8px 4px}
+.ob-regua button small{font:500 .6875rem/1 var(--titulo);letter-spacing:.12em;text-transform:uppercase;color:#8FA196}
+.ob-regua button:hover{color:#fff}
+.ob-regua button[aria-current]{color:#fff;background:rgba(255,255,255,.07);box-shadow:inset 0 3px 0 var(--amarelo)}
+.ob-regua button:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+
+/* a ficha do produto */
+.ob-ficha{position:absolute;right:var(--m);top:clamp(76px,9vw,110px);width:min(430px,calc(100% - 2 * var(--m)));max-height:calc(100% - clamp(76px,9vw,110px) - 96px);overflow:auto;background:#fff;color:var(--tinta);padding:22px 22px 0;display:grid;gap:12px;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.ob-ficha .fechar{position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;background:var(--cinza);font:600 1.25rem/1 var(--titulo)}
+.ob-ficha .grupo{padding-right:48px;font:600 .75rem/1.2 var(--titulo);letter-spacing:.14em;text-transform:uppercase;color:var(--verde)}
+.ob-ficha h2{font:600 clamp(1.5rem,.5rem + 1.613vw,1.875rem)/1.05 var(--titulo);letter-spacing:-.03em;padding-right:48px}
+.ob-ficha.esq{right:auto;left:var(--m)}
+.ob-ficha img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--cinza)}
+.ob-ficha .real{margin-top:-6px;font-size:.8125rem;color:var(--suave)}
+.ob-ficha dl{display:grid;gap:10px}
+.ob-ficha dt{font:600 .75rem/1.2 var(--titulo);letter-spacing:.14em;text-transform:uppercase;color:var(--suave)}
+.ob-ficha dd{font-size:1.0625rem;line-height:1.45}
+/* os botões ficam sempre à vista, colados no pé da ficha, mesmo quando o texto rola */
+.ob-ficha .botoes{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:10px;margin:4px -22px 0;padding:12px 22px 18px;background:#fff;box-shadow:0 -1px 0 var(--linha)}
+.ob-ficha .btn{min-height:48px;padding:0 18px;font-size:1rem}
+.ob-ficha .btn-linha{color:var(--tinta)}
+
+/* só no celular: os produtos da parada em botões (nem todo ponto cabe na tela) e o índice das paradas na vista de cima */
+.ob-chips,.ob-indice,.ob-dica{display:none}
+
+/* a lista em texto, abaixo do passeio (é o que o Google e o leitor de tela leem) */
+.ob-lista{background:#fff;color:var(--tinta);padding:clamp(56px,8vw,120px) var(--m)}
+.ob-lista>h2{font:600 clamp(1.875rem,.625rem + 3.333vw,3.75rem)/1 var(--titulo);letter-spacing:-.03em;max-width:18ch}
+.ob-lista>p{margin-top:16px;max-width:60ch;color:var(--suave)}
+.ob-paradas{list-style:none;padding:0;margin-top:clamp(28px,4vw,56px);display:grid;gap:0}
+.ob-paradas>li{display:grid;gap:8px 40px;padding:26px 0;border-top:1px solid var(--linha)}
+.ob-paradas h3{font:600 clamp(1.25rem,.4167rem + 1.338vw,1.625rem)/1.15 var(--titulo);letter-spacing:-.02em}
+.ob-paradas h3 span{color:var(--suave);font-weight:500;margin-right:.5em}
+.ob-paradas h3+p{color:var(--suave);margin-top:6px;max-width:38ch}
+.ob-paradas ul{list-style:none;padding:0;display:grid;gap:4px}
+.ob-paradas ul a{display:inline-block;padding:11px 0;font:600 1.125rem/1.2 var(--titulo);color:var(--verde);text-underline-offset:3px}
+.ob-paradas ul p{margin-top:-4px;font-size:1.0625rem;line-height:1.45;max-width:62ch}
+@media (min-width:900px){.ob-paradas>li{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}}
+
+@media (max-width:767px){
+  .ob-palco{min-height:600px}
+  .ob-titulo{font-size:1.5rem;max-width:15ch;margin-top:6px}
+  .ob-legenda{font-size:.9375rem;margin-top:8px;max-width:34ch}
+  .ob-palco:not(.geral) .ob-legenda{display:none}
+  .ob-voltar{min-height:44px;padding:0 12px;font-size:.875rem}
+  .ob-ponto{width:44px;height:44px;font-size:1rem}
+  .ob-ponto .nome{display:none}
+  .geral .ob-ponto{width:34px;height:34px;font-size:.9375rem;animation:none}
+  .geral .ob-ponto::after{content:"";position:absolute;inset:-5px}
+  .ob-setas{left:12px;right:12px;bottom:76px}
+  .ob-seta{min-height:44px;padding:0 13px;font-size:.875rem}
+  .geral .ob-setas{display:none}
+  .ob-regua button{min-height:64px;font-size:.75rem}
+  .ob-regua button small{font-size:.625rem}
+  .ob-chips{position:absolute;left:0;right:0;bottom:130px;display:flex;gap:8px;padding:0 12px;overflow-x:auto;scrollbar-width:none}
+  .ob-chips::-webkit-scrollbar{display:none}
+  .ob-chips:empty{display:none}
+  .ob-chips button{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 6px;border:0;background:rgba(11,38,20,.86);color:#fff;font:600 .875rem/1 var(--titulo);border-radius:22px}
+  .ob-chips button b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--amarelo);color:var(--tinta);font-weight:700}
+  .ob-dica{position:absolute;left:0;right:0;bottom:198px;text-align:center;font:600 .8125rem/1 var(--titulo);color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.9);pointer-events:none}
+  .de-perto .ob-dica{display:block;animation:ob-some 5s forwards}
+  .geral .ob-indice{position:absolute;left:12px;right:12px;display:grid;gap:6px;list-style:none;padding:0;margin:0}
+  .ob-indice button{width:100%;display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 12px 4px 6px;border:0;background:rgba(255,255,255,.08);color:#fff;font:600 .9375rem/1.2 var(--titulo);text-align:left}
+  .ob-indice button b{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--amarelo);color:var(--tinta);font-weight:700}
+  .ob-indice button span{color:#B9C4BC;font-weight:500;font-size:.8125rem}
+  .ob-ficha{left:0;right:0;top:auto;bottom:64px;width:100%;max-height:68%;padding:18px 16px 0}
+  .ob-ficha .botoes{margin:4px -16px 0;padding:12px 16px 14px}
+  .ob-perto{background:var(--noite)}
+}
+@keyframes ob-some{0%,70%{opacity:1}100%{opacity:0}}
+/* com "reduzir movimento", a dica "Arraste a foto" fica parada 5 s e some de uma vez, sem esmaecer; antes ela nunca sumia */
+@keyframes ob-sai-ja{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){.ob-cena,.ob-perto,.ob-pontos{transition:none}.ob-ponto{animation:none}.de-perto .ob-dica{animation:ob-sai-ja 1ms 5s forwards}}
+
+/* impressão: o palco vira o título e a legenda em letra escura, com a vista de cima inteira embaixo; os pontos, a
+   régua, as setas e os botões ficam de fora (no papel não se clica). A lista "parada por parada" segue como está */
+@media print{
+  .ob-palco{height:auto;min-height:0;margin-top:0;overflow:visible;background:none;color:var(--tinta);display:flex;flex-direction:column}
+  .ob-cab{position:static;order:0;padding:0 var(--m) 16px}
+  .ob-titulo,.ob-legenda{color:var(--tinta);text-shadow:none}
+  .ob-rot{color:var(--suave)}
+  .ob-cena{position:relative;order:1;height:auto;aspect-ratio:16/9;transform:none!important}
+  .ob-sair,.ob-voltar,.ob-pontos,.ob-perto,.ob-veu,.ob-setas,.ob-regua,.ob-indice,.ob-dica{display:none!important}
+}

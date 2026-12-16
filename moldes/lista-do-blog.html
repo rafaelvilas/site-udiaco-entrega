@@ -1,0 +1,45 @@
+---
+titulo: Blog da Udiaço · aço, obra e a Udiaço
+descricao: {{blog.quantos}} sobre aço, corte e dobra, obra e a Udiaço, desde 2014.
+descricao-google: {{blog.quantos}} da Udiaço sobre aço para construção: vergalhão, corte e dobra, armação, segurança na obra e mercado. Publicados desde 2014.
+imagem: {{blog.imagem}}
+corpo: blog-pag pagina-blog
+menu: blog
+pagina: blog
+css: padrao, blog
+js: padrao, blog
+---
+<cabeca>
+  <link rel="alternate" type="application/rss+xml" title="Blog da Udiaço" href="/feed.xml">
+</cabeca>
+<!-- A lista do blog, em /blog/. Os trechos que se repetem são montados em ferramentas/lib/blog.mjs, a partir dos textos de conteudo/blog/. -->
+
+<!-- A CABEÇA: quantos textos são e os assuntos (os botões só aparecem com JavaScript: publico/js/blog.js) -->
+<header class="jornal-abre">
+  <div>
+    <p class="rot">Blog da Udiaço · desde 2014</p>
+    <h1 class="h-xl">Blog<span class="ponto">.</span></h1>
+    <p class="lead">{{blog.quantos}} sobre aço, obra e a Udiaço. O mais novo é de {{blog.maisNovo.dataLonga}}.</p>
+  </div>
+  <div class="assuntos" role="group" aria-label="Filtrar por assunto" hidden>{{blog.filtros}}</div>
+</header>
+
+<!-- O DESTAQUE: o texto mais novo, com foto grande -->
+<article class="destaque" data-some-no-filtro>
+  <a class="destaque-foto" href="{{blog.maisNovo.endereco}}" tabindex="-1" aria-hidden="true">{{blog.maisNovo.fotoDoDestaque}}</a>
+  <div class="destaque-texto">
+    <p class="b-meta"><span class="b-assunto">{{blog.maisNovo.assunto}}</span><time datetime="{{blog.maisNovo.data}}">{{blog.maisNovo.dataCurta}}</time><span>{{blog.maisNovo.minutos}} min de leitura</span></p>
+    <h2><a class="b-titulo-link" href="{{blog.maisNovo.endereco}}">{{blog.maisNovo.titulo}}</a></h2>
+    <p class="lead">{{blog.maisNovo.chamadaLonga}}</p>
+    <a class="btn" href="{{blog.maisNovo.endereco}}">Ler o texto</a>
+  </div>
+</article>
+{{blog.recentes}}
+
+<!-- TODOS, POR ANO: do mais novo ao mais velho; o ano mais recente vem aberto -->
+<section class="arquivo" id="arquivo" aria-labelledby="arquivoTitulo">
+  <div class="arquivo-cab">
+    <p class="rot">O arquivo</p>
+    <h2 class="h-l" id="arquivoTitulo">{{blog.todos}}, por ano<span class="ponto">.</span></h2>
+  </div>{{blog.porAno}}
+</section>

@@ -1,0 +1,54 @@
+---
+titulo: Trabalhe conosco · Udiaço
+descricao: {{vagas.descricao}}
+descricao-ao-compartilhar: {{vagas.aoCompartilhar}}
+imagem: /img/equipe-salao-1600.webp
+corpo: prod-pag tc-pag
+menu: tamanho
+chamada: {{conversa.corte-e-dobra}}
+onde: trabalhe
+fecho: não
+barra: não
+pagina: vagas
+nome: Trabalhe conosco
+css: padrao, produto, trabalhe
+js: padrao, {{vagas.script}}
+---
+<!-- 1. A ABERTURA -->
+<header class="prod-abre">
+  <div class="prod-abre-texto">
+    <nav class="trilha" aria-label="Você está em"><a href="/#tamanho" data-voltar>Início</a><span aria-hidden="true">/</span><span>Trabalhe conosco</span></nav>
+    <p class="rot">Trabalhe conosco</p>
+    <h1 class="h-xl prod-nome">Faça parte da família <span class="sem-quebra">Udiaço<span class="ponto">.</span></span></h1>
+    <p class="lead">{{vagas.lead}}</p>
+    <div class="botoes">
+      <a class="btn" href="#enviar">{{vagas.botao}}</a>{{vagas.verAsVagas}}
+    </div>
+    <ul class="tc-fatos" aria-label="A Udiaço em números">
+      <li><span>Desde</span><b>{{empresa.desde}}</b></li>
+      <li><b>{{empresa.unidades}}</b><span>unidades</span></li>
+      <li><b>{{empresa.pessoas}}+</b><span>pessoas</span></li>
+    </ul>
+  </div>
+  <figure class="prod-foto">
+    <img src="/img/equipe-salao-800.webp" srcset="/img/equipe-salao-800.webp 800w, /img/equipe-salao-1600.webp 1600w" sizes="(min-width:1000px) 55vw, 100vw" width="800" height="534" alt="A equipe da Udiaço reunida no salão da matriz, em Carapicuíba" fetchpriority="high" decoding="async">
+    <p class="etq prod-etq"><b>Trabalhe conosco</b>Udiaço · desde {{empresa.desde}}</p>
+    <figcaption>A equipe, no salão da matriz</figcaption>
+  </figure>
+</header>
+
+<!-- 2. AS VAGAS: vêm de conteudo/vagas.json -->
+<section class="tc-vagas" id="vagas" aria-labelledby="t-vagas">
+  <div class="tc-cab">
+    <p class="rot">Vagas abertas</p>
+    <h2 class="h-l" id="t-vagas">As vagas de agora<span class="ponto">.</span></h2>
+  </div>
+  {{vagas.lista}}
+  <div class="tc-banco">
+    <h3 class="h-s">Não achou a sua vaga?</h3>
+    <p>{{vagas.banco}}</p>
+    <a class="btn btn-linha" href="{{vagas.candidatarAoBanco}}" data-vaga="Banco de talentos">Entrar no banco de talentos</a>{{vagas.escrito}}
+  </div>
+</section>
+
+{{vagas.candidatura}}

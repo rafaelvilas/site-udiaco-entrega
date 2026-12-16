@@ -1,0 +1,104 @@
+---
+titulo: {{produto.nome}} · Udiaço
+titulo-google: {{produto.tituloGoogle}}
+descricao: {{produto.resumo}}
+descricao-google: {{produto.descricaoGoogle}}
+imagem: {{produto.imagem}}
+corpo: prod-pag
+menu: produtos
+chamada: {{produto.pedir}}
+chamada-texto: Pedir esta peça
+onde: produto
+peca: {{produto.id}}
+pagina: produto
+nome: {{produto.nome}}
+css: padrao, produto, {{produto.cssDoDesenho}}
+js: padrao, video, produto
+---
+<!-- O molde das páginas de produto. Os textos e as fotos vêm de conteudo/produtos.json; os trechos que se repetem ou que só alguns produtos
+     têm (galeria, perguntas, etiqueta, vídeo em 3D, desenho) são montados em ferramentas/lib/produtos.mjs. -->
+<cabeca>
+  {{produto.paraOGoogle}}
+</cabeca>
+<article class="prod">
+
+<!-- 1. A ABERTURA: o nome, o resumo, o pedido e a foto grande -->
+<header class="prod-abre">
+  <div class="prod-abre-texto">
+    <nav class="trilha" aria-label="Você está em"><a href="/#produtos" data-voltar>Produtos</a><span aria-hidden="true">/</span><span>{{produto.grupo}}</span></nav>
+    <p class="rot">Produto {{produto.numero}} de {{produtos.total}} · {{produto.grupo}}</p>
+    <h1 class="h-xl prod-nome">{{produto.titulo}}</h1>
+    <p class="lead">{{produto.resumo}}</p>
+    <div class="botoes">
+      <a class="btn" href="{{produto.pedir}}" target="_blank" rel="noopener" data-onde="produto-abertura" data-peca="{{produto.id}}">{{produto.acao}}</a>
+      <a class="btn btn-linha" href="{{contatos.ligar}}" data-unidade="{{contatos.unidadeDoTelefone}}" data-onde="produto-abertura">Ligar {{contatos.telefone}}</a>
+    </div>
+  </div>
+  <figure class="prod-foto">
+    {{produto.foto}}
+    <p class="etq prod-etq"><b>{{produto.nome}}</b>Udiaço · produto {{produto.numero}}</p>
+  </figure>
+</header>
+
+<!-- 2. A PEÇA: o que é, onde entra e as medidas; ao lado, a peça no recorte da obra em 3D (o vídeo só baixa no toque) -->
+<section class="prod-peca" aria-labelledby="t-peca">
+  <div class="prod-peca-cab">
+    <p class="rot">A peça</p>
+    <h2 class="h-l" id="t-peca">O que é e onde entra<span class="ponto">.</span></h2>
+  </div>
+  <div class="prod-peca-corpo">
+    <dl class="prod-campos">
+      <div><dt>O que é</dt><dd>{{produto.oque}}</dd></div>
+      <div><dt>Onde entra</dt><dd>{{produto.onde}}</dd></div>
+      <div><dt>Medidas</dt><dd>{{produto.medidas}}</dd></div>
+    </dl>{{produto.emTresDimensoes}}
+  </div>
+  <p class="prod-aviso">Modelo didático. Quem dimensiona é o engenheiro da obra.</p>
+</section>{{produto.desenho}}
+
+<!-- 3. COMO FUNCIONA: três passos e o vídeo (toca sozinho só quando aparece; parado para quem pediu menos movimento) -->
+<section class="prod-como" id="como" aria-labelledby="t-como">
+  <div class="prod-como-cab">
+    <p class="rot">Como funciona</p>
+    <h2 class="h-l" id="t-como">{{produto.comoTitulo}}<span class="ponto">.</span></h2>
+  </div>
+  <div class="prod-como-corpo">
+    <ol class="passos">{{produto.passos}}
+    </ol>
+    <figure class="prod-video">
+      <video muted playsinline loop preload="none" width="720" height="540" poster="/video/celular/{{produto.video}}.webp" data-src="/video/celular/{{produto.video}}.mp4" aria-hidden="true"></video>
+      <figcaption>{{produto.videoLegenda}}</figcaption>
+    </figure>{{produto.etiqueta}}
+  </div>
+</section>
+
+<!-- 4. FOTOS DA EMPRESA -->
+<section class="prod-fotos" aria-labelledby="t-fotos">
+  <div class="lista-cab"><h2 class="rot" id="t-fotos">Na Udiaço</h2><small>fotos reais da empresa</small></div>
+  <div class="galeria">{{produto.galeria}}
+  </div>
+</section>
+
+<!-- 5. PERGUNTAS -->
+<section class="prod-perguntas" aria-labelledby="t-perg">
+  <div class="prod-perguntas-cab">
+    <p class="rot">Perguntas</p>
+    <h2 class="h-l" id="t-perg">O que as obras perguntam<span class="ponto">.</span></h2>
+    <a class="btn btn-linha" href="{{produto.perguntar}}" target="_blank" rel="noopener" data-onde="produto-duvida" data-peca="{{produto.id}}">Perguntar no WhatsApp</a>
+  </div>
+  <div class="prod-perguntas-lista">{{produto.perguntas}}
+  </div>
+</section>
+
+<!-- 6. PEÇAS QUE ANDAM JUNTO e os vizinhos na lista -->
+<nav class="prod-rel" aria-labelledby="t-rel">
+  <div class="lista-cab"><h2 class="rot" id="t-rel">Peças que andam junto</h2><small><a href="/#produtos">os {{produtos.total}} produtos</a></small></div>
+  <ul class="ind-lista">{{produto.relacionados}}
+  </ul>
+</nav>
+
+<nav class="vizinhos" aria-label="Outros produtos">
+  <a href="{{produto.anterior.endereco}}"><small>Produto anterior · {{produto.anterior.numero}}</small><b>{{produto.anterior.nome}}</b></a>
+  <a href="{{produto.proximo.endereco}}"><small>Próximo produto · {{produto.proximo.numero}}</small><b>{{produto.proximo.nome}}</b></a>
+</nav>
+</article>

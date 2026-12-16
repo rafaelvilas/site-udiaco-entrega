@@ -1,0 +1,49 @@
+/* A página "Como funciona o corte e dobra". O molde é o das páginas de produto (produto.css, carregado antes); aqui entram só o índice
+   dos cinco passos e os passos em si, um por bloco, cada um com a sua âncora (#projeto, #plano, #etiqueta, #cronograma, #canteiro), que é
+   onde os cartões da página inicial caem. */
+
+/* ---------- o índice dos passos, logo abaixo da abertura ---------- */
+.cf-indice{padding:clamp(28px,4vw,48px) var(--m) 0}
+.cf-indice ol{list-style:none;padding:0;display:grid;border-top:1.5px solid var(--tinta)}
+.cf-indice li{border-bottom:1px solid var(--linha)}
+.cf-indice a{display:grid;grid-template-columns:2.6em minmax(0,1fr);align-items:baseline;gap:12px;min-height:44px;padding:14px 0;color:inherit;text-decoration:none;font:500 clamp(1.125rem,.375rem + 1.109vw,1.4375rem)/1.3 var(--titulo);letter-spacing:-.012em}
+.cf-indice small{font:500 .875rem/1 var(--titulo);color:var(--suave)}
+.cf-indice a:hover b,.cf-indice a:focus-visible b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.cf-indice b{font-weight:500}
+@media (min-width:900px){
+  .cf-indice ol{grid-template-columns:repeat(5,minmax(0,1fr));gap:0 18px}
+  .cf-indice li{border-bottom:0}
+  .cf-indice a{grid-template-columns:1fr;gap:10px;padding:16px 0 0;align-content:start}
+}
+
+/* ---------- os cinco passos ---------- */
+.cf-passos{display:grid;padding:clamp(24px,4vw,56px) var(--m) 0}
+.cf-passo{display:grid;gap:24px;padding:clamp(40px,6vw,88px) 0;border-top:1px solid var(--linha);scroll-margin-top:8px}  /* soma-se ao scroll-padding-top (a altura do menu) do padrao.css */
+.cf-passo:first-child{border-top:0}
+.cf-texto{display:grid;gap:14px;align-content:center;justify-items:start}
+.cf-n{display:inline-flex;align-items:center;gap:10px;font:600 .8125rem/1.2 var(--titulo);letter-spacing:.14em;text-transform:uppercase;color:var(--suave)}
+.cf-n::before{content:"";width:8px;height:8px;background:var(--verde);flex:none}
+/* o passo em que a pessoa caiu pelo link do cartão: a marca fica amarela */
+.cf-passo:target .cf-n::before{background:var(--amarelo);box-shadow:0 0 0 1.5px var(--tinta)}
+.cf-passo h2{font-size:clamp(1.875rem,.625rem + 2.957vw,3.5rem)}
+.cf-texto p{color:var(--suave);font-size:clamp(1.0625rem,.3542rem + .932vw,1.25rem);max-width:46ch}
+.cf-midia{margin:0;display:grid;gap:10px}
+.cf-midia img,.cf-midia video{width:100%;aspect-ratio:3/2;object-fit:cover;background:var(--cinza)}
+.cf-midia video{aspect-ratio:4/3}  /* o vídeo da fábrica é 4:3: sem cortar */
+.cf-midia figcaption{font-size:.875rem;color:var(--suave)}
+#plano .cf-midia img{object-position:50% 28%}  /* a planta é uma foto em pé: mostra a parte de cima */
+.cf-midia img[src*="armador-"]{object-position:50% 25%}  /* foto em pé; mostra os rostos e as mãos na armação */
+.cf-fatos{list-style:none;padding:0;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;margin-top:8px;border-top:1.5px solid var(--tinta)}
+.cf-fatos li{display:grid;gap:4px;padding-top:12px}
+.cf-fatos b{font:600 clamp(1.5rem,.5rem + 1.682vw,2.125rem)/1 var(--titulo);letter-spacing:-.03em}
+.cf-fatos span{font-size:.9375rem;color:var(--suave);line-height:1.35}
+.cf-etiqueta{width:100%;max-width:360px;margin-top:8px}
+@media (min-width:1000px){
+  .cf-passo{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:clamp(32px,4vw,64px);align-items:center}
+  .cf-passo:nth-child(even){grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+  .cf-passo:nth-child(even) .cf-texto{order:2}
+}
+
+/* ---------- o fecho dos passos: a frase antes das perguntas ---------- */
+.cf-resumo{margin:clamp(40px,6vw,88px) var(--m) 0;padding-top:clamp(32px,4vw,56px);border-top:1.5px solid var(--tinta);display:grid;gap:18px;justify-items:start}
+.cf-resumo .h-l{max-width:16em}

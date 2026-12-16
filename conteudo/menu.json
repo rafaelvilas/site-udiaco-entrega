@@ -1,0 +1,40 @@
+{
+  "_leia": [
+    "menu: os itens do alto da página. id é o nome do capítulo na página inicial; area diz que, dentro daquela parte do site, o item leva para lá.",
+    "rodape: a coluna O site. soNaPropriaPagina: só aparece quando a pessoa está naquela página. seExistir: só aparece se a página existir em paginas/.",
+    "produtosNoRodape: a ordem dos produtos no rodapé, pelo id de produtos.json. Produto que faltar aqui entra sozinho no fim da lista."
+  ],
+  "menu": [
+    { "id": "marca", "texto": "Corte e dobra", "endereco": "/#marca" },
+    { "id": "tamanho", "texto": "A Udiaço", "endereco": "/#tamanho" },
+    { "id": "produtos", "texto": "Produtos", "endereco": "/#produtos" },
+    { "id": "historia", "texto": "História", "endereco": "/#historia" },
+    { "id": "blog", "texto": "Blog", "endereco": "/#blog", "area": "/blog/" }
+  ],
+  "rodape": [
+    { "texto": "Corte e dobra", "endereco": "/#marca" },
+    { "texto": "A Udiaço", "endereco": "/#tamanho" },
+    { "texto": "Produtos", "endereco": "/#produtos" },
+    { "texto": "A obra por dentro", "endereco": "/obra/", "soNaPropriaPagina": true },
+    { "texto": "História", "endereco": "/#historia" },
+    { "texto": "Blog", "endereco": "/#blog", "area": "/blog/" },
+    { "texto": "Trabalhe conosco", "endereco": "/trabalhe-conosco/" },
+    { "texto": "Mandar o projeto", "endereco": "#contato" },
+    { "texto": "Política de privacidade", "endereco": "/politica-de-privacidade/", "seExistir": true }
+  ],
+  "produtosNoRodape": [
+    "corte-e-dobra",
+    "vergalhoes",
+    "aco-armado",
+    "colunas",
+    "estaca-soldada",
+    "armadura-de-tubulao",
+    "malha-soldada",
+    "tela-expandida",
+    "trelicas",
+    "arame-recozido",
+    "arame-galvanizado",
+    "barras-de-transferencia",
+    "pregos"
+  ]
+}

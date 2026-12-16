@@ -1,0 +1,50 @@
+{
+  "_leia": [
+    "As regras do currículo que chega pelo site. Valem igual nas duas hospedagens: worker.js (Cloudflare) e curriculo.php (Apache) leem daqui.",
+    "Ligar e desligar o formulário não é aqui: é em conteudo/contatos.json, em curriculo.envio. O e-mail que recebe também está lá.",
+    "tipos: a extensão aceita e o nome do tipo no anexo. Os mesmos tipos e o mesmo limite estão em publico/js/trabalhe.js, que confere antes de enviar.",
+    "porPessoa: quantos envios cada pessoa pode fazer em quantos segundos. doSite: quantos o site aceita de todo mundo junto, para ninguém encher a caixa do RH. A Cloudflare só sabe contar de 10 em 10 ou de 60 em 60 segundos."
+  ],
+  "pagina": "/trabalhe-conosco/",
+  "remetente": { "usuario": "site", "nome": "Site da Udiaço" },
+  "assunto": "Currículo pelo site",
+  "limiteEmMB": 5,
+  "tipos": {
+    "pdf": "application/pdf",
+    "doc": "application/msword",
+    "docx": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "jpg": "image/jpeg",
+    "jpeg": "image/jpeg",
+    "png": "image/png"
+  },
+  "segundosNaPagina": 3,
+  "porPessoa": {
+    "cloudflare": { "envios": 3, "segundos": 60 },
+    "apache": { "envios": 5, "segundos": 3600 }
+  },
+  "doSite": {
+    "cloudflare": { "envios": 10, "segundos": 60 },
+    "apache": { "envios": 60, "segundos": 3600 }
+  },
+  "respostas": {
+    "metodo": [405, "Use o formulário da página Trabalhe conosco."],
+    "origem": [403, "Envie pelo formulário da página Trabalhe conosco."],
+    "desligado": [503, "O envio pelo site ainda não está configurado."],
+    "ilegivel": [400, "O formulário chegou incompleto. Tente de novo."],
+    "pressa": [422, "Espere uns segundos e envie de novo."],
+    "muitos": [429, "Muitos envios seguidos. Espere um pouco e tente de novo."],
+    "nome": [422, "Escreva o seu nome completo."],
+    "celular": [422, "Escreva o celular com DDD."],
+    "email": [422, "Confira o e-mail, ou deixe o campo em branco."],
+    "unidade": [422, "Escolha a unidade mais perto de você."],
+    "vaga": [422, "Escolha a vaga, ou o banco de talentos."],
+    "aceite": [422, "Para enviar, marque que leu o aviso de privacidade."],
+    "semArquivo": [422, "Anexe o currículo."],
+    "vazio": [422, "O arquivo está vazio. Escolha outro."],
+    "grande": [413, "O arquivo é grande demais. O limite é 5 MB."],
+    "extensao": [422, "O currículo precisa ser PDF, Word (DOC ou DOCX) ou foto (JPG ou PNG)."],
+    "conteudo": [422, "O arquivo não parece ser um PDF, Word ou foto. Escolha outro."],
+    "macro": [422, "Este arquivo do Word tem um programa dentro (macro), e por segurança não é aceito. Salve como PDF e envie de novo."],
+    "correio": [502, "O servidor não conseguiu mandar o e-mail agora."]
+  }
+}

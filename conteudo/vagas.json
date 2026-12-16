@@ -1,0 +1,130 @@
+{
+  "_leia": [
+    "As vagas da página Trabalhe conosco. Para tirar uma vaga, apague o bloco dela, do { ao }. A lista pode ficar vazia: [].",
+    "Cada vaga: id (letras minúsculas sem acento, números e hífen), titulo, unidade (o nome como em contatos.json), setor, chamada (a frase de abertura), linhas (local, horário, contrato), blocos (cada um com titulo e itens e/ou texto) e fecho.",
+    "As frases que terminam em SemVagas entram sozinhas quando a lista de vagas está vazia; o botão Ver as vagas some junto.",
+    "textos: as frases que mudam conforme o jeito de mandar o currículo: pelo formulário (comFormulario), por e-mail (porEmail) ou só ligando (porTelefone). Quem escolhe é \"curriculo\", em contatos.json."
+  ],
+  "textos": {
+    "aoCompartilhar": "Venha construir ou transformar sua carreira com a gente. Vagas abertas e banco de talentos.",
+    "aoCompartilharSemVagas": "Venha construir ou transformar sua carreira com a gente. O banco de talentos está sempre aberto.",
+    "comFormulario": {
+      "descricao": "Vagas abertas na Udiaço e banco de talentos sempre aberto. Veja as vagas e mande o seu currículo pelo formulário.",
+      "lead": "Venha construir ou transformar sua carreira com a gente. Veja as vagas abertas e mande o seu currículo pelo formulário.",
+      "botao": "Mandar o currículo",
+      "semVagas": "Nenhuma vaga aberta neste momento. O banco de talentos continua aberto: mande o seu currículo.",
+      "banco": "O banco de talentos está sempre aberto. Mande o currículo mesmo assim, escolhendo “Banco de talentos” no campo Vaga.",
+      "descricaoSemVagas": "Banco de talentos da Udiaço, sempre aberto. Mande o seu currículo pelo formulário.",
+      "leadSemVagas": "Venha construir ou transformar sua carreira com a gente. O banco de talentos está sempre aberto: mande o seu currículo pelo formulário."
+    },
+    "porEmail": {
+      "descricao": "Vagas abertas na Udiaço e banco de talentos sempre aberto. Veja as vagas e mande o seu currículo por e-mail.",
+      "lead": "Venha construir ou transformar sua carreira com a gente. Veja as vagas e mande o currículo por e-mail.",
+      "botao": "Mandar o currículo",
+      "semVagas": "Nenhuma vaga aberta neste momento. O banco de talentos continua aberto: mande o seu currículo por e-mail.",
+      "banco": "O banco de talentos está sempre aberto. Mande o currículo mesmo assim, com “Banco de talentos” no assunto.",
+      "descricaoSemVagas": "Banco de talentos da Udiaço, sempre aberto. Mande o seu currículo por e-mail.",
+      "leadSemVagas": "Venha construir ou transformar sua carreira com a gente. O banco de talentos está sempre aberto: mande o seu currículo por e-mail."
+    },
+    "porTelefone": {
+      "descricao": "Vagas abertas na Udiaço e banco de talentos sempre aberto. Veja as vagas e ligue para a unidade mais perto de você.",
+      "lead": "Venha construir ou transformar sua carreira com a gente. Veja as vagas abertas e ligue para a unidade.",
+      "botao": "Ver os telefones",
+      "semVagas": "Nenhuma vaga aberta neste momento. O banco de talentos continua aberto: ligue para a unidade.",
+      "banco": "O banco de talentos está sempre aberto. Ligue para a unidade mais perto de você e peça o contato do RH.",
+      "descricaoSemVagas": "Banco de talentos da Udiaço, sempre aberto. Ligue para a unidade mais perto de você.",
+      "leadSemVagas": "Venha construir ou transformar sua carreira com a gente. O banco de talentos está sempre aberto: ligue para a unidade."
+    }
+  },
+  "vagas": [
+    {
+      "id": "motorista-d",
+      "titulo": "Motorista – Categoria “D”",
+      "unidade": "Carapicuíba",
+      "setor": "Logística",
+      "chamada": "Estamos contratando Motorista para integrar nossa equipe!",
+      "linhas": ["Local: Udiaço", "Horário: segunda a sexta, das 7h às 17h", "Tipo de contrato: CLT"],
+      "blocos": [
+        {
+          "titulo": "Atividades",
+          "itens": [
+            "Transporte de cargas diversas",
+            "Conferência de mercadorias",
+            "Cumprimento de rotas e prazos",
+            "Zelar pela manutenção e limpeza do veículo"
+          ]
+        },
+        {
+          "titulo": "Requisitos",
+          "itens": [
+            "CNH categoria D ou E",
+            "Experiência comprovada como motorista de caminhão (mínimo de 3 anos CTPS)",
+            "Disponibilidade para viagens (se aplicável)",
+            "Comprometimento e responsabilidade"
+          ]
+        },
+        {
+          "titulo": "Benefícios",
+          "itens": [
+            "Auxílio Alimentação R$ 174,00",
+            "Auxílio Refeição R$ 37,00",
+            "Plano de Saúde – Amil Coparticipação",
+            "Seguro de Vida em grupo",
+            "Vale Transporte ou Mobilidade",
+            "PLR (Participação nos Lucros e Resultados)"
+          ]
+        }
+      ],
+      "fecho": "Trabalhamos com plano de carreira: inicia-se como Motorista “C”."
+    },
+    {
+      "id": "ajudante-geral",
+      "titulo": "Ajudante Geral",
+      "unidade": "Carapicuíba",
+      "setor": "Armação",
+      "chamada": "Você, que tem habilidade com serviço braçal, construção civil, produção… Estamos contratando!",
+      "linhas": [],
+      "blocos": [
+        {
+          "titulo": "Atividades",
+          "itens": [
+            "Transporta peças de produção",
+            "Transporta ferragens",
+            "Transporta estruturas para concreto armado",
+            "Posiciona materiais para produção",
+            "Limpeza de máquinas",
+            "Limpeza do setor",
+            "Faz amarrações de ferragens"
+          ],
+          "texto": "Executa serviços de transporte manual dos produtos dentro da área, utilizando equipamentos adequados para o seu manuseio, assim como atende às solicitações de outros setores."
+        },
+        {
+          "titulo": "Habilidades necessárias",
+          "texto": "É essencial que possua boa disposição física, capacidade de cumprir ordens e determinações, capacidade de organização, saber ouvir sugestões e críticas."
+        },
+        {
+          "titulo": "Conhecimentos necessários",
+          "itens": [
+            "Escolaridade mínima: ensino fundamental (1º grau)",
+            "Tempo de experiência: entre 1 e 2 anos",
+            "Disponibilidade de horário",
+            "Flexibilidade para fazer hora extra",
+            "Residência próxima"
+          ]
+        },
+        {
+          "titulo": "Benefícios",
+          "itens": [
+            "Auxílio Alimentação R$ 174,00",
+            "Refeição no local",
+            "Plano de Saúde – Amil Coparticipação",
+            "Seguro de Vida em grupo",
+            "Vale Transporte ou Mobilidade",
+            "PLR (Participação nos Lucros e Resultados)"
+          ]
+        }
+      ],
+      "fecho": "Trabalhamos com plano de carreira: queremos que você cresça junto com a Udiaço."
+    }
+  ]
+}

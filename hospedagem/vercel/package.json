@@ -1,0 +1,6 @@
+{
+  "name": "publicar-na-vercel",
+  "private": true,
+  "description": "O programa da Vercel, na versão exata em que a publicação foi provada. Só o GitHub instala, e só quando a hospedagem é ela (.github/workflows/publicar.yml).",
+  "dependencies": { "vercel": "69.2.0" }
+}

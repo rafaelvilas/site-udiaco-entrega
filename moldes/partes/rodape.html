@@ -1,0 +1,31 @@
+<!-- O rodapé. Colunas: conteudo/menu.json e contatos.json. Dados legais: conteudo/empresa.json. -->
+<footer class="rodape">
+  <div class="rodape-grade">
+    <div>
+      <h2>O site</h2>
+      <ul>{{navegacao.doSite}}
+      </ul>
+    </div>
+    <div>
+      <h2>Produtos</h2>
+      <ul>{{navegacao.dosProdutos}}
+      </ul>
+    </div>
+    <div>
+      <h2>Unidades</h2>
+      <ul class="rodape-unid">{{contatos.unidadesNoRodape}}
+      </ul>
+    </div>
+    <div>
+      <h2>Fale com a gente</h2>
+      <ul>
+        <li><a href="{{contatos.conversa}}" target="_blank" rel="noopener">WhatsApp {{contatos.whatsapp}}</a></li>
+        <li><a href="{{contatos.ligar}}" data-unidade="{{contatos.unidadeDoTelefone}}">Telefone {{contatos.telefone}}</a></li>{{contatos.emails}}{{contatos.redes}}
+      </ul>
+    </div>
+  </div>
+  <div class="rodape-legal">
+    <p>{{empresa.razaoSocial}} · CNPJ {{empresa.cnpj}} · {{empresa.enderecoLegal}} · CEP {{empresa.cep}}</p>
+    <p>© {{ano}} {{empresa.nome}}.</p>{{medicao.botao}}
+  </div>
+</footer>

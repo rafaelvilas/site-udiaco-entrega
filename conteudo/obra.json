@@ -1,0 +1,210 @@
+{
+  "_leia": [
+    "A página A obra por dentro: as paradas do passeio, os pontos que se tocam e a ficha de cada produto.",
+    "paradas: na ordem do passeio. A primeira (geral) é a vista de cima, e os pontos dela levam às outras paradas.",
+    "regiao: [esquerda, alto, direita, baixo], em % da vista de cima: a parte que precisa aparecer na tela naquela parada.",
+    "pontos: x e y em % da vista de cima. frase: o que se lê junto do número. perto.pontos: o lugar do mesmo produto, em % da foto de perto.",
+    "perto.foto: o nome em publico/img/obra sem o tamanho. perto.foco: o ponto (%, da esquerda) que fica no meio da tela no celular.",
+    "produtos: as fichas. grupo 'projeto' mostra o botão Mandar o projeto; 'estoque', o botão Pedir do estoque. pagina: o id em produtos.json, ou vazio se não tem página.",
+    "nome e foto de uma ficha com pagina vêm de produtos.json; só se escrevem aqui quando são diferentes ('Coluna' no lugar de 'Colunas'). Ficha sem pagina precisa dos dois."
+  ],
+  "paradas": [
+    {
+      "id": "geral",
+      "n": 0,
+      "nome": "A obra",
+      "titulo": "Veja onde cada produto entra na sua obra",
+      "legenda": "Um prédio de três andares em construção. Toque num número para descer até a parada.",
+      "pontos": [
+        { "parada": "chegada", "x": 70, "y": 74 },
+        { "parada": "fundacao", "x": 13, "y": 50 },
+        { "parada": "terreo", "x": 40, "y": 47 },
+        { "parada": "laje", "x": 40, "y": 27 },
+        { "parada": "piso", "x": 54, "y": 58 }
+      ],
+      "regiao": [0, 0, 100, 100]
+    },
+    {
+      "id": "chegada",
+      "n": 1,
+      "nome": "Chegada",
+      "titulo": "O caminhão da Udiaço no portão",
+      "legenda": "Os feixes chegam etiquetados por peça, com frota própria, na etapa que a obra pede.",
+      "pontos": [
+        { "produto": "corte-e-dobra", "x": 82, "y": 60, "frase": "Feixes cortados e dobrados, cada um com a etiqueta amarela" },
+        { "produto": "vergalhoes", "x": 51, "y": 82, "frase": "Barras de 12 m, do estoque, para quem arma na obra" }
+      ],
+      "regiao": [47, 46, 95, 94],
+      "perto": { "foto": "perto-chegada", "foco": 50, "pontos": { "vergalhoes": [34, 80], "corte-e-dobra": [58, 60] } }
+    },
+    {
+      "id": "fundacao",
+      "n": 2,
+      "nome": "Fundação",
+      "titulo": "A fundação, com a cava aberta",
+      "legenda": "O que segura o prédio no solo: estaca, tubulão e sapata, armados na fábrica.",
+      "pontos": [
+        { "produto": "estaca-soldada", "x": 6, "y": 54, "frase": "A gaiola da estaca desce no furo antes do concreto" },
+        { "produto": "armadura-de-tubulao", "x": 13, "y": 41, "frase": "Fundação profunda de grande diâmetro" },
+        { "produto": "sapata", "x": 23, "y": 71, "frase": "A base armada sob o pilar, com o arranque pronto" }
+      ],
+      "regiao": [0, 24, 34, 88],
+      "perto": {
+        "foto": "perto-fundacao",
+        "foco": 45,
+        "pontos": { "estaca-soldada": [22, 44], "armadura-de-tubulao": [37, 28], "sapata": [65, 70] }
+      }
+    },
+    {
+      "id": "terreo",
+      "n": 3,
+      "nome": "Térreo",
+      "titulo": "O térreo: pilares, vigas e fôrmas",
+      "legenda": "A estrutura sobe com coluna e viga prontas; o armador só amarra e a fôrma fecha.",
+      "pontos": [
+        { "produto": "coluna", "x": 39, "y": 47, "frase": "Pilar armado pronto, com os estribos soldados" },
+        { "produto": "viga", "x": 46, "y": 36, "frase": "Viga armada no gabarito do projeto, na fôrma" },
+        { "produto": "arame-recozido", "x": 31, "y": 48, "frase": "O armador amarra barra e estribo" },
+        { "produto": "pregos", "x": 22, "y": 43, "frase": "A fôrma de madeira, pregada" }
+      ],
+      "regiao": [16, 30, 62, 66],
+      "perto": {
+        "foto": "perto-terreo",
+        "foco": 64,
+        "pontos": { "coluna": [54, 58], "viga": [66, 22], "arame-recozido": [70, 49], "pregos": [81, 76] }
+      }
+    },
+    {
+      "id": "laje",
+      "n": 4,
+      "nome": "Laje",
+      "titulo": "A laje do primeiro andar, antes do concreto",
+      "legenda": "A malha arma a laje de uma vez; as barras dobradas chegam com o nome da peça.",
+      "pontos": [
+        { "produto": "malha-soldada", "x": 40, "y": 28, "frase": "O painel soldado sobre a laje" },
+        { "produto": "corte-e-dobra", "x": 60, "y": 27, "frase": "Barras dobradas e negativos, cortados conforme o projeto" }
+      ],
+      "regiao": [13, 6, 71, 44],
+      "perto": { "foto": "perto-laje", "foco": 70, "pontos": { "malha-soldada": [45, 62], "corte-e-dobra": [77, 62] } }
+    },
+    {
+      "id": "piso",
+      "n": 5,
+      "nome": "Piso",
+      "titulo": "O piso do pátio, pronto para concretar",
+      "legenda": "Piso industrial: a tela na altura certa e as juntas que não viram degrau.",
+      "pontos": [
+        { "produto": "tela-nervurada", "x": 57, "y": 53, "frase": "A tela de fio nervurado do piso industrial" },
+        { "produto": "espacador-trelicado", "x": 50, "y": 57, "frase": "Segura a tela na altura certa dentro do concreto" },
+        { "produto": "barras-de-transferencia", "x": 39, "y": 64, "frase": "Nas juntas entre as placas" }
+      ],
+      "regiao": [31, 38, 81, 78],
+      "perto": {
+        "foto": "perto-piso",
+        "foco": 45,
+        "pontos": { "tela-nervurada": [75, 46], "espacador-trelicado": [44, 54], "barras-de-transferencia": [27, 69] }
+      }
+    }
+  ],
+  "produtos": {
+    "corte-e-dobra": {
+      "grupo": "projeto",
+      "pagina": "corte-e-dobra",
+      "oque": "O vergalhão chega cortado e dobrado na medida do projeto, com etiqueta dizendo em que peça vai.",
+      "onde": "Em toda a estrutura: estribos, ganchos e barras dobradas de sapata, pilar, viga e laje.",
+      "serve": "Sem armador cortando na obra, sem sobra de aço e sem erro de medida: cada feixe já tem o nome da peça."
+    },
+    "coluna": {
+      "nome": "Coluna",
+      "grupo": "projeto",
+      "pagina": "colunas",
+      "oque": "Pilar armado pronto, com os estribos soldados às barras, em alturas padrão ou sob medida.",
+      "onde": "Nos pilares do térreo e dos andares, dentro da fôrma. As barras que sobram em cima emendam com o andar seguinte.",
+      "serve": "Leva o peso da laje e da cobertura até a fundação. Chega pronta: içar, prumar e concretar."
+    },
+    "viga": {
+      "nome": "Viga",
+      "grupo": "projeto",
+      "foto": "prod-viga",
+      "pagina": "",
+      "oque": "Viga armada pronta, no gabarito do projeto, amarrada ou soldada na fábrica.",
+      "onde": "Entre os pilares, no nível de cada laje, e no baldrame da fundação.",
+      "serve": "Segura a laje e passa o peso dela para os pilares. Encaixa na fôrma sem montagem no canteiro."
+    },
+    "sapata": {
+      "nome": "Sapata",
+      "grupo": "projeto",
+      "foto": "prod-sapata",
+      "pagina": "",
+      "oque": "Base armada que fica sob o pilar, com o arranque das barras do pilar já montado.",
+      "onde": "No fundo da cava, sob cada pilar.",
+      "serve": "Espalha o peso do pilar no solo, para o prédio não afundar nem trincar."
+    },
+    "estaca-soldada": {
+      "grupo": "projeto",
+      "pagina": "estaca-soldada",
+      "oque": "Gaiola de aço com a espiral soldada às barras em máquina, no diâmetro e comprimento do projeto.",
+      "onde": "Dentro do furo da estaca, antes do concreto, embaixo dos pilares.",
+      "serve": "Quando o solo de cima é fraco, a estaca desce até o solo firme e leva o peso do prédio até lá."
+    },
+    "armadura-de-tubulao": {
+      "grupo": "projeto",
+      "pagina": "armadura-de-tubulao",
+      "oque": "Gaiola soldada de grande diâmetro, até 1,40 m, com a conicidade e o passo da espiral feitos pela máquina.",
+      "onde": "No fuste do tubulão, a fundação profunda das cargas maiores.",
+      "serve": "Para cargas maiores do que a estaca aguenta: desce como ela, com diâmetro maior e base alargada."
+    },
+    "vergalhoes": {
+      "grupo": "estoque",
+      "pagina": "vergalhoes",
+      "oque": "Barras CA-50 de 6,3 a 32 mm e CA-60 de 4,2 a 5,0 mm, de 12 m ou em rolo, com certificado da usina.",
+      "onde": "No estoque da obra e dentro de toda peça de concreto: fundação, pilar, viga e laje.",
+      "serve": "O concreto aguenta peso, mas racha quando é puxado. O vergalhão é quem aguenta o puxão."
+    },
+    "malha-soldada": {
+      "grupo": "estoque",
+      "pagina": "malha-soldada",
+      "oque": "Painel de fios CA-60 nervurados, soldados em todos os cruzamentos, de 2 × 3 m.",
+      "onde": "Sobre a laje e em pisos e contrapisos leves, antes do concreto.",
+      "serve": "Arma a laje de uma vez, sem amarrar fio a fio, e segura as trincas do concreto."
+    },
+    "tela-nervurada": {
+      "nome": "Tela nervurada",
+      "grupo": "estoque",
+      "foto": "prod-tela-nervurada",
+      "pagina": "",
+      "oque": "Tela de fios nervurados mais grossos, CA-50 ou CA-60, soldada em todos os cruzamentos.",
+      "onde": "No piso industrial, em lajes pesadas, pré-moldados e paredes de concreto.",
+      "serve": "O relevo do fio agarra no concreto: mais ancoragem e menos fissura onde a carga é pesada."
+    },
+    "espacador-trelicado": {
+      "nome": "Espaçador treliçado",
+      "grupo": "estoque",
+      "pagina": "trelicas",
+      "oque": "Treliça de aço CA-60 nervurado, soldada, em peças de 2 e 6 m.",
+      "onde": "Deitado sobre o lastro do piso, embaixo da malha, da tela ou das barras de transferência.",
+      "serve": "Segura a armadura na altura certa dentro do concreto. Na laje pré-moldada, a mesma treliça é a costela que vence o vão."
+    },
+    "arame-recozido": {
+      "grupo": "estoque",
+      "pagina": "arame-recozido",
+      "oque": "Arame macio, em rolos, nas bitolas mais usadas no canteiro.",
+      "onde": "Em cada cruzamento entre barra e estribo, nas mãos do armador.",
+      "serve": "Não faz força na estrutura: amarra as barras para nada sair do lugar quando o concreto cai."
+    },
+    "barras-de-transferencia": {
+      "grupo": "estoque",
+      "pagina": "barras-de-transferencia",
+      "oque": "Barras lisas de aço CA-25, de uns 50 cm, cortadas no comprimento do projeto.",
+      "onde": "Nas juntas entre as placas do piso de concreto, no meio da espessura, sobre espaçadores.",
+      "serve": "Quando a empilhadeira passa, o peso vai de uma placa à vizinha sem formar degrau, e o piso dilata sem trincar."
+    },
+    "pregos": {
+      "grupo": "estoque",
+      "pagina": "pregos",
+      "oque": "Pregos com cabeça, para uso geral, em caixas e pacotes de 1 kg com a marca Udiaço.",
+      "onde": "Nas fôrmas de madeira dos pilares e das vigas, nas escoras e no tapume.",
+      "serve": "Seguram a fôrma até o concreto endurecer."
+    }
+  }
+}

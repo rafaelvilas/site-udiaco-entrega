@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!-- A moldura de todas as páginas. O que muda de uma para outra vem do cabeçalho de cada arquivo (ver ferramentas/lib/pagina.mjs). -->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  {{pagina.robos}}
+  {{pagina.scriptAntes}}
+  <title>{{pagina.titulo}}</title>
+  {{pagina.apresentacao}}
+  <meta name="theme-color" content="{{pagina.cor}}">
+  <link rel="icon" href="/img/logo-300.png" type="image/png">
+  <link rel="preload" href="/fontes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  {{pagina.cabeca}}{{pagina.estilos}}{{medicao.estilo}}{{pagina.scripts}}
+</head>
+<body{{pagina.corpo}}>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+{{pagina.menu}}
+
+<main id="conteudo"{{pagina.principal}}>
+{{pagina.miolo}}
+{{pagina.fecho}}
+</main>
+
+{{pagina.rodape}}
+
+{{pagina.barra}}
+{{medicao.programa}}
+</body>
+</html>

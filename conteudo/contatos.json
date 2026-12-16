@@ -1,0 +1,70 @@
+{
+  "_leia": [
+    "Os contatos da Udiaço, num lugar só. Mudou um telefone, um endereço ou o nome de uma unidade: mude aqui e rode npm run montar; o rodapé, os botões e as listas de unidades acompanham.",
+    "Quando abre ou fecha uma unidade, estas frases se mudam à mão: areaDeEntrega e enderecoLegal, em empresa.json; a pergunta para-onde-entregam, em produtos.json; e a descrição no alto de paginas/inicial.html ('Quatro unidades em SP e RJ').",
+    "unidades: a primeira é a matriz. emFrase: a cidade com 'em' ou 'no' na frente, para as frases do site ('unidades no Guarujá, em São Carlos e em Resende').",
+    "Telefone se escreve como aparece na tela, com DDD entre parênteses: (11) 4189-9144. Os nacionais também valem: 0800 123 4567 e 4003-1234. O link de ligar e o do WhatsApp são montados a partir dele.",
+    "horario: em branco, não aparece. Preenchido (por exemplo 'Segunda a sexta, das 7h às 17h'), aparece no rodapé, embaixo do endereço da unidade.",
+    "emails: lista vazia, nada aparece. Cada um é { \"nome\": \"Vendas\", \"endereco\": \"...\" } e aparece no rodapé, em Fale com a gente.",
+    "curriculo: como a pessoa manda o currículo, na página Trabalhe conosco. email: o e-mail do RH; com o envio vazio, a página convida a mandar o currículo para ele. envio: escreva /api/curriculo para a página mostrar o formulário, que manda o arquivo para esse mesmo e-mail; só ligue depois de preparar e testar o envio na hospedagem. Com os dois vazios, ficam só os telefones.",
+    "mensagensDoWhatsapp: o texto que já vem escrito quando a pessoa toca no botão. {nome} vira o nome do produto. Para uma página ou campanha nova, acrescente outra: \"natal\": \"...\" vira o link {{conversa.natal}}."
+  ],
+  "whatsapp": "(11) 94701-1976",
+  "telefone": "(11) 4189-9144",
+  "unidades": [
+    {
+      "nome": "Carapicuíba",
+      "emFrase": "em Carapicuíba",
+      "estado": "SP",
+      "funcao": "Matriz e fábrica",
+      "endereco": "Estrada Copaíba, 601",
+      "telefone": "(11) 4189-9144",
+      "horario": ""
+    },
+    {
+      "nome": "Guarujá",
+      "emFrase": "no Guarujá",
+      "estado": "SP",
+      "funcao": "",
+      "endereco": "R. Augusto Simões, 33",
+      "telefone": "(13) 3344-3333",
+      "horario": ""
+    },
+    {
+      "nome": "São Carlos",
+      "emFrase": "em São Carlos",
+      "estado": "SP",
+      "funcao": "",
+      "endereco": "Av. Getúlio Vargas, 2390",
+      "telefone": "(16) 3363-2020",
+      "horario": ""
+    },
+    {
+      "nome": "Resende",
+      "emFrase": "em Resende",
+      "estado": "RJ",
+      "funcao": "",
+      "endereco": "Rua Vila C, 570 · Polo Industrial",
+      "telefone": "(24) 3195-0115",
+      "horario": ""
+    }
+  ],
+  "redes": [
+    { "nome": "Instagram", "endereco": "https://www.instagram.com/udiaco_oficial" },
+    { "nome": "LinkedIn", "endereco": "https://www.linkedin.com/company/udiaco" }
+  ],
+  "emails": [],
+  "curriculo": {
+    "envio": "",
+    "email": "rhcarapicuiba@udiaco.com.br"
+  },
+  "mensagensDoWhatsapp": {
+    "orcamento": "Olá, quero mandar o projeto para orçamento",
+    "corte-e-dobra": "Olá, quero mandar o projeto para orçamento de corte e dobra",
+    "duvida-corte-e-dobra": "Olá, tenho uma dúvida sobre o corte e dobra.",
+    "produto": "Olá, vim pelo site da Udiaço e quero pedir: {nome}.",
+    "duvida-produto": "Olá, tenho uma dúvida sobre {nome}.",
+    "blog": "Olá, li o texto do blog e quero mandar o projeto para orçamento",
+    "site": "Olá, vim pelo site da Udiaço"
+  }
+}

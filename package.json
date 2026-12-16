@@ -1,0 +1,45 @@
+{
+  "name": "site-udiaco",
+  "version": "1.0.0",
+  "private": true,
+  "description": "O site da Udiaço: conteúdo, moldes e os programas que montam as páginas.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "montar": "node ferramentas/montar.mjs",
+    "ver": "node ferramentas/ver.mjs",
+    "conferir": "node ferramentas/conferir.mjs",
+    "conferir-no-ar": "node ferramentas/conferir-no-ar.mjs",
+    "criar-repositorio": "node ferramentas/criar-repositorio.mjs",
+    "guardar": "node ferramentas/guardar.mjs",
+    "publicar": "node ferramentas/publicar.mjs",
+    "voltar": "node ferramentas/voltar.mjs",
+    "desfazer": "node ferramentas/desfazer.mjs",
+    "hospedagem": "node ferramentas/hospedagem.mjs",
+    "preparar-foto": "node ferramentas/preparar-foto.mjs",
+    "trazer-do-wordpress": "node ferramentas/trazer-do-wordpress.mjs"
+  },
+  "optionalDependencies": {
+    "sharp": "0.35.5",
+    "wrangler": "4.173.1"
+  },
+  "site": {
+    "_leia": [
+      "endereco: o endereço oficial do site, sem barra no fim.",
+      "wordpress: o endereço do site antigo, de onde o npm run trazer-do-wordpress lê os textos novos do blog. Só serve até a troca dos sites.",
+      "scriptsDeFora: os serviços de outros sites que as páginas podem carregar. O conferir barra o que não estiver aqui.",
+      "textosNovosDesde: nos textos do blog escritos a partir desta data, o conferir é mais exigente. Os antigos vieram como estavam.",
+      "codigoDosEnderecosAntigos: o que o site responde a quem chega por um endereço do site antigo (a tabela está em conteudo/enderecos-antigos.csv). 302 quer dizer 'por enquanto, é ali'; 301, 'mudou para sempre'. Deixe 302 nas duas primeiras semanas depois de o site novo entrar no ar. Se até lá ninguém precisou voltar ao site antigo, troque por 301, confira e publique.",
+      "Por que esperar: o navegador guarda o 301 por meses. Em seis produtos (corte-e-dobra, estaca-soldada, barras-de-transferencia, trelicas, arame-recozido e pregos), o site antigo manda /produtos/nome/ para /nome/, e o novo faz o contrário. Se fosse preciso voltar ao antigo com o 301 já guardado, quem tinha visitado o novo ficaria indo e vindo entre os dois endereços, sem abrir nada. Por que trocar depois: é com o 301 que o Google passa para o endereço novo o que o antigo já tinha de bom.",
+      "trocadoEm: o dia em que o site novo entrou no lugar do antigo, como 2026-12-31. Vazio até lá: o site é publicado no endereço provisório. Quem preenche é npm run hospedagem -- no-ar. Duas semanas depois dele, se o código ainda for 302, o conferir lembra de trocar.",
+      "repositorio: a conta e o nome do repositório fechado onde o projeto mora no GitHub, como conta/site-udiaco. Vazio: o projeto ainda não é de ninguém, e o npm run guardar não tem onde guardar. Quem preenche é npm run criar-repositorio."
+    ],
+    "endereco": "https://udiaco.com.br",
+    "wordpress": "https://udiaco.com.br",
+    "codigoDosEnderecosAntigos": 302,
+    "trocadoEm": "",
+    "repositorio": "",
+    "scriptsDeFora": [],
+    "textosNovosDesde": "2026-12-15"
+  }
+}

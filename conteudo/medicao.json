@@ -1,0 +1,46 @@
+{
+  "_leia": [
+    "A medição de visitas: o aviso de cookies, os cliques no WhatsApp e no telefone, e o Gerenciador de Tags do Google, que liga as outras ferramentas (Analytics, anúncios). Ele só carrega no endereço oficial e só depois que a pessoa aceita no aviso.",
+    "Para ver o aviso no seu computador, sem mandar nada a ninguém: npm run ver e abra qualquer página com ?medicao=ver no fim do endereço. Cada clique aparece no console do navegador (tecla F12).",
+    "ligada: false tira das páginas o aviso, o botão do rodapé, a tabela de cookies da política de privacidade e todo programa de fora.",
+    "gerenciadorDeTags: o código que começa com GTM-. O do Analytics (G-) e o dos anúncios ficam dentro do Gerenciador, e não aqui.",
+    "enderecosOficiais: só nestes nomes a medição liga. O endereço de prova e o seu computador ficam de fora de propósito: visita de teste sujaria os números.",
+    "aviso.versao: some 1 quando entrar uma ferramenta nova, e o site volta a perguntar a todo mundo. No mesmo dia, ponha a ferramenta no texto do aviso e na tabela da política de privacidade (moldes/partes/cookies-da-medicao.html).",
+    "aviso.rodape: o nome do botão do rodapé que abre o aviso de novo.",
+    "whatsapp.referenciaNaMensagem: true acrescenta, no fim da mensagem do WhatsApp, por onde a pessoa chegou ao site (anúncio, Google, Instagram). semTexto e semTextoComPagina: a mensagem dos links do WhatsApp que não têm uma própria; {pagina} vira o nome da página.",
+    "textoLido: quanto do texto do blog a pessoa precisa ver, e por quantos segundos, para contar como lido.",
+    "liberar: de que empresas a regra de segurança do site deixa entrar programa (ferramentas/lib/csp.mjs). Tirou uma ferramenta do Gerenciador: ponha false na dela. etiquetaHtml deixa rodar tag do tipo 'HTML personalizado'; sem nenhuma desse tipo no Gerenciador, ponha false, e a regra fica mais forte. modoDeVisualizacao: ponha true só enquanto durar um teste com o botão Visualizar do Gerenciador, publique, teste e volte para false: com true, a regra deixa entrar o programa dessa janela de teste."
+  ],
+  "ligada": true,
+  "gerenciadorDeTags": "GTM-5QLSS3W",
+  "enderecosOficiais": ["udiaco.com.br"],
+  "aviso": {
+    "versao": 1,
+    "validadeEmMeses": 12,
+    "titulo": "Podemos contar a sua visita?",
+    "texto": "Com o seu aceite, usamos cookies de estatística e de anúncios para saber quais produtos e textos ajudam mais. Se recusar, o site funciona igual.",
+    "aceitar": "Aceitar",
+    "recusar": "Recusar",
+    "escolher": "Escolher",
+    "salvar": "Salvar escolha",
+    "politica": "Política de privacidade",
+    "rodape": "Cookies e medição",
+    "estatistica": { "nome": "Estatística", "texto": "Google Analytics: páginas vistas e cliques em WhatsApp e telefone." },
+    "anuncios": { "nome": "Anúncios", "texto": "Google, Meta, LinkedIn e Microsoft: saber se um anúncio trouxe você e mostrar anúncios da Udiaço em outros sites." }
+  },
+  "whatsapp": {
+    "referenciaNaMensagem": true,
+    "rotulo": "Ref. do site",
+    "semTexto": "Olá, vim pelo site da Udiaço.",
+    "semTextoComPagina": "Olá, vim pelo site da Udiaço e estava vendo: {pagina}."
+  },
+  "textoLido": { "porcentagem": 75, "segundos": 30 },
+  "liberar": {
+    "googleAds": true,
+    "meta": true,
+    "linkedin": true,
+    "microsoft": true,
+    "etiquetaHtml": true,
+    "modoDeVisualizacao": false
+  }
+}

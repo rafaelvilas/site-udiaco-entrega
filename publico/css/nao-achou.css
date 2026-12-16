@@ -1,0 +1,3 @@
+/* A página 404 (paginas/404.html): o aviso no meio da tela e os botões de volta. */
+.nao-achou{min-height:calc(100vh - 160px);display:flex;flex-direction:column;justify-content:center;gap:24px;padding:120px clamp(20px,6vw,96px) 64px}
+.nao-achou .botoes{display:flex;flex-wrap:wrap;gap:12px}

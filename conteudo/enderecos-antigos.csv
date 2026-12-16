@@ -1,0 +1,84 @@
+﻿de;para;motivo
+/home/;/;outro endereço da inicial do site antigo
+/empresa/;/#historia;a página da empresa contava a história, a missão e os valores: leva ao capítulo da história
+/historia/;/a-historia-da-udiaco/;a história da empresa
+/missao-visao-e-valores/;/#historia;a missão não tem página própria: leva ao capítulo da história
+/responsabilidade-social/;/historia-real-abigail-trevizan/;o texto sobre a ONG Vozes da Capela
+/contato/;/#contato;o contato fica no fim da inicial
+/orcamento/;/#contato;o pedido de orçamento é pelo WhatsApp ou pelo telefone
+/orcamento-1/;/#contato;o segundo formulário de orçamento do site antigo
+/ts/;/#contato;o terceiro formulário de orçamento do site antigo
+/perguntas-frequentes/;/como-funciona/#perguntas;as perguntas ficam no fim da página Como funciona
+/produtos/;/#produtos;a lista de produtos fica na inicial
+/armados/;/produtos/aco-armado/;a página do produto
+/arame-recozido/;/produtos/arame-recozido/;a página do produto
+/barra-de-transferencia/;/produtos/barras-de-transferencia/;a página do produto
+/barras-de-transferencia/;/produtos/barras-de-transferencia/;a página do produto
+/colunas-vigas-sapatas/;/produtos/aco-armado/;a página do produto
+/corte-e-dobra/;/produtos/corte-e-dobra/;a página do produto
+/estaca-soldada/;/produtos/estaca-soldada/;a página do produto
+/malha/;/produtos/malha-soldada/;a página do produto
+/pregos/;/produtos/pregos/;a página do produto
+/tela-soldada-nervurada/;/produtos/malha-soldada/;o produto mais próximo; a tela nervurada ainda não tem página
+/trelicas/;/produtos/trelicas/;a página do produto
+/vergalhoes/;/produtos/vergalhoes/;a página do produto
+/drones-na-construcao-civil-qual-sua-aplicabilidade/;/drones-na-construcao/;nome antigo do mesmo texto
+/inovacao-o-aco-como-material-do-futuro/;/aco-como-material-futuro/;nome antigo do mesmo texto
+/34-anos-de-tradicao-e-superacao-a-jornada-da-udiaco/;/34-anos-jornada-da-udiaco/;nome antigo do mesmo texto
+/acidente-x-incidente-qual-a-diferenca-e-como-evitar/;/acidente-incidente/;nome antigo do mesmo texto
+/entenda-os-beneficios-e-encontre-fornecedor-certo/;/aco-cortado-e-dobrado-beneficios-e-fornecedor/;nome antigo do mesmo texto
+/categoria/aco-ca-25/*;/blog/#assunto-aco;os 2 textos desta categoria estão em Aço e produtos
+/categoria/aco-ca-50-2/*;/blog/#assunto-aco;o texto desta categoria está em Aço e produtos
+/categoria/aco-ca-60/*;/blog/#assunto-aco;os 2 textos desta categoria estão em Aço e produtos
+/categoria/aco-para-construcao/*;/blog/#assunto-aco;os 9 textos desta categoria estão em Aço e produtos
+/categoria/arame/*;/blog/#assunto-aco;os 2 textos desta categoria estão em Aço e produtos
+/categoria/arquitetura/*;/blog/#assunto-udiaco;o texto desta categoria está em A Udiaço
+/categoria/construcao/*;/blog/#assunto-obra;61 dos 112 textos desta categoria estão em Obra
+/categoria/corte-e-dobra/*;/blog/#assunto-aco;os 4 textos desta categoria estão em Aço e produtos
+/categoria/curiosidades-sobre-o-aco/*;/blog/#assunto-aco;os 30 textos desta categoria estão em Aço e produtos
+/categoria/entretenimento/*;/blog/#assunto-udiaco;7 dos 9 textos desta categoria estão em A Udiaço
+/categoria/esg/*;/blog/#assunto-aco;o texto desta categoria está em Aço e produtos
+/categoria/eventos/*;/blog/#assunto-udiaco;os 16 textos desta categoria estão em A Udiaço
+/categoria/institucional/*;/blog/#assunto-udiaco;15 dos 20 textos desta categoria estão em A Udiaço
+/categoria/logistica-e-expedicao/*;/blog/#assunto-udiaco;1 dos 2 textos desta categoria está em A Udiaço, o outro em Aço e produtos
+/categoria/meio-ambiente/*;/blog/#assunto-seguranca;10 dos 15 textos desta categoria estão em Segurança e ambiente
+/categoria/mercado/*;/blog/#assunto-aco;7 dos 9 textos desta categoria estão em Aço e produtos
+/categoria/mulheres-na-construcao-civil/*;/blog/#assunto-udiaco;o texto desta categoria está em A Udiaço
+/categoria/patrocinio/*;/blog/#assunto-udiaco;os 5 textos desta categoria estão em A Udiaço
+/categoria/planilhamento/*;/blog/#assunto-udiaco;o texto desta categoria está em A Udiaço
+/categoria/pregos/*;/blog/#assunto-aco;os 2 textos desta categoria estão em Aço e produtos
+/categoria/produtos-armados/*;/blog/#assunto-aco;os 2 textos desta categoria estão em Aço e produtos
+/categoria/saude/*;/blog/#assunto-seguranca;6 dos 10 textos desta categoria estão em Segurança e ambiente
+/categoria/sustentabilidade/*;/blog/#assunto-aco;o texto desta categoria está em Aço e produtos
+/categoria/tecnologia/*;/blog/#assunto-mercado;8 dos 13 textos desta categoria estão em Mercado e tecnologia
+/categoria/trelicas/*;/blog/#assunto-aco;os 2 textos desta categoria estão em Aço e produtos
+/categoria/*;/blog/;qualquer outra categoria do blog antigo
+/tag/*;/blog/;as 318 etiquetas do blog antigo
+/author/*;/blog/;a lista de textos de cada autor
+/2014/*;/blog/;os textos de 2014, por mês
+/2016/*;/blog/;os textos de 2016, por mês
+/2018/*;/blog/;os textos de 2018, por mês
+/2019/*;/blog/;os textos de 2019, por mês
+/2020/*;/blog/;os textos de 2020, por mês
+/2021/*;/blog/;os textos de 2021, por mês
+/2022/*;/blog/;os textos de 2022, por mês
+/2023/*;/blog/;os textos de 2023, por mês
+/2024/*;/blog/;os textos de 2024, por mês
+/2026/*;/blog/;os textos de 2026, por mês
+/blog/page/*;/blog/;a segunda página da lista em diante (a lista nova mostra tudo)
+/setor/*;/trabalhe-conosco/;as vagas por setor
+/unidade/*;/#contato;as unidades ficam no fim da inicial
+/feed/;/feed.xml;o aviso de texto novo, para leitores de notícia
+/blog/feed/;/feed.xml;o aviso de texto novo, para leitores de notícia
+/comments/feed/;/feed.xml;o aviso de comentário novo (o blog novo não tem comentários)
+/sitemap_index.xml;/sitemap.xml;o mapa do site, que o Google lê
+/sitemap.rss;/sitemap.xml;o mapa do site, que o Google lê
+/category-sitemap.xml;/sitemap.xml;o mapa do site, que o Google lê
+/page-sitemap.xml;/sitemap.xml;o mapa do site, que o Google lê
+/post-archive-sitemap.xml;/sitemap.xml;o mapa do site, que o Google lê
+/post-sitemap.xml;/sitemap.xml;o mapa do site, que o Google lê
+/post_tag-sitemap.xml;/sitemap.xml;o mapa do site, que o Google lê
+/produto-sitemap.xml;/sitemap.xml;o mapa do site, que o Google lê
+/setor-sitemap.xml;/sitemap.xml;o mapa do site, que o Google lê
+/unidade-sitemap.xml;/sitemap.xml;o mapa do site, que o Google lê
+/favicon.ico;/img/logo-300.png;o desenho da aba do navegador

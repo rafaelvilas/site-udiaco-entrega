@@ -1,0 +1,212 @@
+---
+titulo: Udiaço · Reduza o cronograma da sua obra
+titulo-google: Udiaço · Ferro e aço para construção, corte e dobra
+descricao: Aço cortado, dobrado e com o nome de cada peça, entregue com frota própria e programado por etapa da obra. Quatro unidades em SP e RJ, desde {{empresa.desde}}.
+descricao-google: Desde {{empresa.desde}}, ferro e aço para construção: corte e dobra, vergalhões, telas e treliças, com frota própria. Unidades: {{empresa.cidades}}.
+descricao-ao-compartilhar: O aço chega cortado e dobrado na medida do projeto, com nome em cada peça.
+imagem: /img/patio-outdoor-1400.webp
+corpo: pagina-inicio
+inicio: #inicio
+js-antes: abertura
+pagina: inicial
+css: padrao, inicio, entrada
+js: padrao, video, inicio, entrada
+---
+<cabeca>
+  {{google.empresa}}
+  <!-- O primeiro quadro do filme baixa antes de tudo: é a primeira coisa que se vê. -->
+  <link rel="preload" as="image" href="/entrada/q2/0001.webp" media="(orientation:landscape)" fetchpriority="high">
+  <link rel="preload" as="image" href="/entrada/q2m/0001.webp" media="(orientation:portrait)" fetchpriority="high">
+</cabeca>
+<!-- TELA 1 · A ABERTURA. A página abre com o caminhão parado. Rolando, ele anda e a câmera sobe; a frase é digitada; o caminhão se desfaz em
+     pontos; a máquina solda soltando faíscas; os pontos voam até o traçado das barras e dos estribos; a foto da armação aparece por um
+     instante e fica o desenho do projeto, com cotas e rótulos. O filme são 181 fotos do caminhão (q2, tela deitada; q2m, em pé) e 60 da
+     máquina (q3 e q3m), em publico/entrada; as quantidades estão em data-total e data-total-maquina. O movimento está em publico/js/entrada.js e o desenho em publico/css/entrada.css. -->
+<section class="en-entrada" id="inicio" data-cap="inicio" data-quadros="/entrada/" data-total="181" data-total-maquina="60" data-carimbo="{{carimbo.entrada}}" aria-labelledby="en-frase">
+  <div class="en-palco">
+    <div class="en-cena" id="en-cena"><canvas id="en-tela" aria-hidden="true"></canvas><div class="en-tinta" id="en-tinta"></div></div>
+    <div class="en-veu" id="en-veu"></div>
+    <canvas class="en-maquina" id="en-maquina" aria-hidden="true"></canvas>
+    <div class="en-prancha" id="en-prancha"></div>
+    <!-- Os textos vêm antes do desenho, na ordem em que se leem; o css os põe por cima. en-g é a palavra que ganha o grifo amarelo. -->
+    <!-- A frase da abertura também está escrita em outros três lugares, sem as etiquetas: no aria-label aqui do lado (para o leitor de
+         tela), no titulo, no alto deste arquivo, e nele ao compartilhar. Mudou uma, mude as outras. -->
+    <h1 class="en-frase" id="en-frase" aria-label="Reduza o cronograma da sua obra.">Reduza o <span class="en-g">cronograma</span> <br>da sua obra.</h1>
+    <div class="en-baixo">
+      <div class="en-pecas" id="en-pecas" aria-hidden="true"><b>N1</b> barra dobrada com ganchos<br><b>N2</b> estribo</div>
+      <p class="en-frase2" id="en-frase2">Seu projeto chega cortado, dobrado e pronto para montar.</p>
+      <a class="btn en-btn" id="en-btn" href="#contato" data-onde="abertura">Mandar o projeto</a>
+    </div>
+    <p class="en-legenda" id="en-legenda">Cada peça sai exatamente como está no seu projeto.</p>
+    <div class="en-quadro" id="en-quadro">
+      <img id="en-foto" data-src="/entrada/armacao-1200.webp" data-srcset="/entrada/armacao-1200.webp 1200w, /entrada/armacao-1800.webp 1800w" sizes="(max-width:767px) 100vw, min(100vw, 110vh)" width="1200" height="798" fetchpriority="low" decoding="async" alt="Barras dobradas com ganchos e estribos da Udiaço no chão da fábrica">
+      <svg id="en-svg" viewBox="0 0 1200 798" role="img" aria-labelledby="en-svg-titulo"><title id="en-svg-titulo">Desenho do projeto: N1, barra dobrada com ganchos nas pontas; N2, estribo; comprimento conforme o projeto</title>
+        <path class="en-traco" d="M174 294 L175 330 C178 348 188 357 205 358 L955 358 C972 356 983 340 985 320 L985 286"/>
+        <path class="en-traco" d="M117 414 C135 392 155 378 182 374 L1005 370 C1030 376 1052 396 1066 418"/>
+        <path class="en-traco" d="M172 462 L178 418 C183 400 194 393 210 392 L990 390 C1004 400 1013 425 1021 458"/>
+        <rect class="en-traco" x="530" y="238" width="72" height="108" rx="34"/>
+        <rect class="en-traco" x="545" y="270" width="80" height="78" rx="34"/>
+        <rect class="en-traco" x="519" y="364" width="90" height="92" rx="42"/>
+        <rect class="en-traco" x="551" y="402" width="104" height="134" rx="50"/>
+        <path class="en-cota" d="M118 640 L1066 640 M118 626 L118 654 M1066 626 L1066 654 M118 640 L140 632 M118 640 L140 648 M1066 640 L1044 632 M1066 640 L1044 648"/>
+        <path class="en-cota" d="M700 300 L820 230 L1000 230"/>
+        <path class="en-cota" d="M660 470 L780 560 L1000 560"/>
+        <text class="en-rotulo" x="830" y="220">N1 · barra dobrada</text>
+        <text class="en-rotulo peq" x="830" y="252">com ganchos nas pontas</text>
+        <text class="en-rotulo" x="790" y="550">N2 · estribo</text>
+        <text class="en-rotulo peq" x="560" y="676" text-anchor="middle">comprimento conforme o projeto</text>
+      </svg>
+    </div>
+    <canvas class="en-pontos" id="en-pontos" aria-hidden="true"></canvas>
+    <div class="en-linha" id="en-linha" aria-hidden="true"></div>
+    <div class="en-rolar" id="en-rolar" aria-hidden="true">role para ver</div>
+  </div>
+</section>
+<div class="en-fundido" aria-hidden="true"></div>
+
+<!-- TELA 2 · CORTE E DOBRA TEM MARCA. A foto do pátio abre por uma janela até a tela toda, no ritmo da rolagem (publico/js/inicio.js). -->
+<section class="janela com-aba" id="marca" data-cap="marca" aria-labelledby="t-marca">
+  <div class="janela-tela">
+    <div class="janela-texto">
+      <p class="rot">O corte e dobra da Udiaço</p>
+      <h2 class="h-xl" id="t-marca">Corte e dobra<br>tem marca<span class="ponto">.</span></h2>
+    </div>
+    <figure class="janela-foto">
+      <img src="/img/patio-outdoor-1400.webp" srcset="/img/patio-outdoor-800.webp 800w, /img/patio-outdoor-1400.webp 1400w, /img/patio-outdoor-2400.webp 2400w" sizes="100vw" width="2400" height="1600" alt="O pátio da matriz da Udiaço: caminhões da frota, a pilha de rolos de aço e o outdoor" loading="lazy" decoding="async">
+      <figcaption class="janela-legenda">O pátio da matriz, em Carapicuíba</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- TELA 2b · O QUE A SUA OBRA GANHA. Três portas; cada link cai no trecho daquele ganho em /como-funciona/. -->
+<section class="ganhos" id="ganhos" aria-labelledby="t-ganhos">
+  <div class="ganhos-cab">
+    <p class="rot">O que a sua obra ganha</p>
+    <h2 class="h-l" id="t-ganhos">Chega pronto.<br>Com nome<span class="ponto">.</span></h2>
+  </div>
+  <ol class="portas">
+    <li class="porta">
+      <span class="porta-n">01</span>
+      <h3 class="porta-titulo">Cortado, dobrado e com nome.</h3>
+      <p>Cada peça sai na medida do projeto, com a etiqueta dizendo em que pilar, viga ou laje ela vai.</p>
+      <figure class="porta-midia"><img src="/img/feixes-etiquetas-800.webp" width="800" height="534" alt="Feixes de vergalhão reto no estoque da Udiaço, cada um com a etiqueta de inventário" loading="lazy" decoding="async"></figure>
+      <a class="btn btn-linha porta-link" href="/como-funciona/#etiqueta" data-onde="porta-etiqueta">Saiba como funciona</a>
+    </li>
+    <li class="porta">
+      <span class="porta-n">02</span>
+      <h3 class="porta-titulo">Menos gente e menos perda no canteiro.</h3>
+      <p>Sem bancada de corte e sem sobra de aço na obra. A equipe de armação fica menor e só monta.</p>
+      <figure class="porta-midia"><img src="/img/armador-800.webp" width="800" height="1200" alt="Dois armadores da Udiaço amarrando uma armação, na fábrica" loading="lazy" decoding="async"></figure>
+      <a class="btn btn-linha porta-link" href="/como-funciona/#canteiro" data-onde="porta-canteiro">Saiba como funciona</a>
+    </li>
+    <li class="porta">
+      <span class="porta-n">03</span>
+      <h3 class="porta-titulo">A obra anda no seu cronograma.</h3>
+      <p>Entregas programadas por etapa: fundação, pilares, lajes. O aço chega quando a obra precisa, com frota própria.</p>
+      <figure class="porta-midia"><img src="/img/caminhao-armadura-800.webp" srcset="/img/caminhao-armadura-800.webp 800w, /img/caminhao-armadura-1600.webp 1600w" sizes="(min-width:900px) 30vw, 100vw" width="800" height="534" alt="Caminhão da Udiaço carregado de armaduras prontas, com o motorista ao lado" loading="lazy" decoding="async"></figure>
+      <a class="btn btn-linha porta-link" href="/como-funciona/#cronograma" data-onde="porta-cronograma">Saiba como funciona</a>
+    </li>
+  </ol>
+  <div class="ganhos-pe botoes">
+    <a class="btn" href="{{conversa.corte-e-dobra}}" target="_blank" rel="noopener" data-onde="ganhos">Mandar o projeto</a>
+  </div>
+</section>
+
+<!-- TELA 3 · O TAMANHO DA UDIAÇO. Os cartões sobem um a um, com o número contando (data-conta). Os números vêm de conteudo/empresa.json. -->
+<section class="tamanho" id="tamanho" data-cap="tamanho" aria-labelledby="t-tamanho">
+  <div class="tamanho-cab">
+    <p class="rot">A Udiaço</p>
+    <h2 class="h-l" id="t-tamanho">Uma estrutura do tamanho da sua obra<span class="ponto">.</span></h2>
+  </div>
+  <ul class="cartoes">
+    <li class="cartao">
+      <img src="/img/orbita-matriz-800.webp" width="800" height="450" alt="A matriz e fábrica da Udiaço vista do alto, em Carapicuíba" loading="lazy" decoding="async">
+      <p class="cartao-n">Desde <b data-conta="{{empresa.desde}}">{{empresa.desde}}</b></p>
+      <p>Empresa familiar. Matriz e fábrica em Carapicuíba, às margens do Rodoanel.</p>
+    </li>
+    <li class="cartao">
+      <img src="/img/aerea-rodoanel-800.webp" width="800" height="533" alt="Vista aérea da matriz da Udiaço junto ao Rodoanel" loading="lazy" decoding="async">
+      <p class="cartao-n"><b data-conta="{{empresa.unidades}}">{{empresa.unidades}}</b> unidades</p>
+      <p>{{empresa.cidades}}.</p>
+    </li>
+    <li class="cartao">
+      <img src="/img/frota-alinhada-cor-800.webp" width="800" height="533" alt="Caminhões da frota própria da Udiaço alinhados no pátio" loading="lazy" decoding="async">
+      <p class="cartao-n"><b data-conta="{{empresa.caminhoes}}">{{empresa.caminhoes}}</b> caminhões</p>
+      <p>Frota própria e motoristas da Udiaço. A entrega não depende de terceiro.</p>
+    </li>
+    <li class="cartao">
+      <img src="/img/equipe-800.webp" width="800" height="533" alt="Parte da equipe da Udiaço reunida" loading="lazy" decoding="async">
+      <p class="cartao-n"><b data-conta="{{empresa.pessoas}}">{{empresa.pessoas}}</b>+ pessoas</p>
+      <p>Do vendedor ao motorista, gente que conhece obra.</p>
+      <a class="cartao-link" href="/trabalhe-conosco/">Trabalhe conosco<span class="seta" aria-hidden="true"></span></a>
+    </li>
+  </ul>
+  <p class="tamanho-area"><span class="rot">Onde entrega</span> {{empresa.areaDeEntrega}}.</p>
+</section>
+
+<!-- TELA 4 · OS PRODUTOS. No computador, a foto aparece onde está o ponteiro; no toque, o primeiro toque abre a foto na própria linha e o
+     segundo leva à página. A lista, em três grupos, vem de conteudo/produtos.json (naInicial). -->
+<section class="indice" id="produtos" data-cap="produtos" aria-labelledby="t-ind">
+  <div class="ind-cab">
+    <p class="rot">Produtos</p>
+    <h2 class="h-l" id="t-ind">Tudo de aço para a obra<span class="ponto">.</span></h2>
+    <p class="lead">Do vergalhão em barra à armadura pronta para concretar. Sob medida, cortado e montado na fábrica, ou pronta-entrega, do estoque.</p>
+  </div>
+  <!-- A chamada da obra por dentro. Com data-obra, o "Voltar aos produtos" de lá devolve a pessoa a este mesmo ponto. Os cinco números são
+       enfeite: as paradas de verdade estão na página da obra. -->
+  <a class="ind-obra" href="/obra/" data-obra aria-labelledby="t-obra" aria-describedby="d-obra">
+    <span class="ind-obra-txt">
+      <span class="rot">A obra por dentro</span>
+      <strong class="ind-obra-tit" id="t-obra">Veja onde cada produto entra na obra<span class="ponto">.</span></strong>
+      <span class="ind-obra-leg" id="d-obra">Um passeio por um prédio em construção, da chegada do caminhão ao piso do pátio. Cinco paradas, cada produto no lugar dele.</span>
+      <span class="ind-obra-ir">Entrar na obra</span>
+    </span>
+    <span class="ind-obra-foto">
+      <span class="ind-obra-cena">
+        <img src="/img/obra/obra-geral-1280.webp" srcset="/img/obra/obra-geral-1280.webp 1280w, /img/obra/obra-geral-1920.webp 1920w" sizes="(min-width:1100px) 60vw, 100vw" width="1280" height="720" alt="" loading="lazy" decoding="async">
+        <span aria-hidden="true"><i class="n1">1</i><i class="n2">2</i><i class="n3">3</i><i class="n4">4</i><i class="n5">5</i></span>
+      </span>
+    </span>
+  </a>
+{{inicial.produtos}}
+  <img class="ind-flutua" alt="" aria-hidden="true" width="800" height="533">
+</section>
+
+<!-- TELA 5 · A HISTÓRIA. A foto da equipe abre pela janela; depois, a linha do tempo e a frase da parede da fábrica. -->
+<section class="historia escuro com-aba aba-direita" id="historia" data-cap="historia" aria-labelledby="t-hist">
+  <div class="janela janela-hist">
+    <div class="janela-tela">
+      <div class="janela-texto">
+        <p class="rot">A história</p>
+        <h2 class="h-xl" id="t-hist">Uma família<br>no aço<span class="ponto">.</span></h2>
+      </div>
+      <figure class="janela-foto">
+        <img src="/img/equipe-salao-1600.webp" srcset="/img/equipe-salao-800.webp 800w, /img/equipe-salao-1600.webp 1600w" sizes="100vw" width="1600" height="1067" alt="A equipe da Udiaço reunida no salão da matriz" loading="lazy" decoding="async">
+        <figcaption class="janela-legenda">A equipe, no salão da matriz</figcaption>
+      </figure>
+    </div>
+  </div>
+  <ol class="tempo">
+    <li><b>1976</b><span>A semente: o começo da família no aço.</span></li>
+    <li><b>1989</b><span>Nasce a União Distribuidora de Aço, num galpão em Presidente Altino, Osasco.</span></li>
+    <li><b>Hoje</b><span>Matriz e fábrica em Carapicuíba, às margens do Rodoanel; unidades {{empresa.outrasUnidades}}; mais de {{empresa.pessoas}} pessoas.</span></li>
+  </ol>
+  <figure class="parede">
+    <img src="/img/equipe-salao-1600.webp" srcset="/img/equipe-salao-800.webp 800w, /img/equipe-salao-1600.webp 1600w" sizes="(min-width:1100px) 60vw, 100vw" width="1600" height="1067" alt="O time da Udiaço reunido no salão da matriz" loading="lazy" decoding="async">
+    <figcaption><p class="h-l">“Somos pessoas construindo sonhos.”</p><span class="rot">Na parede da matriz</span></figcaption>
+  </figure>
+</section>
+
+<!-- TELA 6 · O BLOG. Os três textos vêm de conteudo/blog.json (naInicial). -->
+<section class="blog com-aba" id="blog" data-cap="blog" aria-labelledby="t-blog">
+  <div class="blog-cab">
+    <div>
+      <p class="rot">Do canteiro</p>
+      <h2 class="h-l" id="t-blog">O blog da Udiaço<span class="ponto">.</span></h2>
+    </div>
+    <a class="btn btn-linha" href="/blog/">Ver todos os textos</a>
+  </div>
+  <ul class="blog-lista">{{inicial.blog}}
+  </ul>
+</section>
+

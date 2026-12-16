@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "autoVerify": false,
+  "configurations": [
+    { "name": "site", "program": "ferramentas/ver.mjs", "port": 4173, "autoPort": true }
+  ]
+}

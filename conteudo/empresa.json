@@ -1,0 +1,15 @@
+{
+  "_leia": [
+    "Os números e os dados da empresa que aparecem em mais de uma página. Nas páginas eles são chamados por {{empresa.caminhoes}}, {{empresa.desde}} etc.",
+    "A quantidade de unidades e a lista das cidades não estão aqui: saem de contatos.json."
+  ],
+  "nome": "Udiaço",
+  "razaoSocial": "Udiaço Comércio e Indústria de Ferro e Aço Ltda.",
+  "cnpj": "71.810.105/0001-54",
+  "enderecoLegal": "Estrada Copaíba, 601, Carapicuíba, SP",
+  "cep": "06329-050",
+  "desde": 1989,
+  "pessoas": 800,
+  "caminhoes": 200,
+  "areaDeEntrega": "Grande São Paulo, Baixada Santista e litoral, interior de São Paulo e sul do Rio de Janeiro"
+}

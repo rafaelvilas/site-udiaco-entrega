@@ -1,0 +1,51 @@
+---
+titulo: {{texto.titulo}} · Blog da Udiaço
+titulo-google: {{texto.tituloNaAba}}
+descricao: {{texto.descricao}}
+imagem: {{texto.imagem}}
+tipo: article
+corpo: blog-pag pagina-texto
+menu: blog
+pagina: blog-texto
+css: padrao, blog
+js: padrao
+---
+<!-- A página de um texto do blog. O texto vem de conteudo/blog/<endereço>.md; o que muda de um para outro é montado em ferramentas/lib/blog.mjs. -->
+<cabeca>
+  <link rel="alternate" type="application/rss+xml" title="Blog da Udiaço" href="/feed.xml">
+  {{texto.paraOGoogle}}
+</cabeca>
+<article>
+<header class="texto-abre">
+  <nav class="trilha" aria-label="Você está em"><a href="/blog/">Blog</a><span aria-hidden="true">/</span><span>{{texto.assunto}}</span></nav>
+  <h1 class="h-l">{{texto.titulo}}</h1>
+  <p class="b-meta"><time datetime="{{texto.data}}">{{texto.dataLonga}}</time><span>{{texto.autor}}</span><span>{{texto.minutos}} min de leitura</span></p>
+</header>
+<figure class="texto-capa">{{texto.fotoDaCapa}}{{texto.legendaDaCapa}}</figure>
+<div class="texto-corpo">
+  <div class="leitura">
+{{texto.corpo}}
+    <p class="fim-texto">Publicado em {{texto.dataLonga}} por {{texto.autor}}.</p>
+  </div>
+  <!-- A etiqueta "Nesta obra": as peças de que o texto fala e como elas chegam, com o pedido de orçamento -->
+  <aside class="nesta-obra" aria-labelledby="t-nesta">
+    <div class="etiqueta">
+      <p class="etiqueta-faixa" id="t-nesta"><span>Nesta obra</span><span>O aço</span></p>
+      <dl>
+        <div><dt>Peças</dt><dd>{{texto.pecas}}</dd></div>
+        <div><dt>Como vem</dt><dd>{{texto.comoVem}}</dd></div>
+      </dl>
+      <div class="botoes">
+        <a class="btn" href="{{conversa.blog}}" target="_blank" rel="noopener" data-onde="blog-etiqueta">Mandar o projeto</a>
+        <a class="btn btn-linha" href="{{contatos.ligar}}" data-unidade="{{contatos.unidadeDoTelefone}}" data-onde="blog-etiqueta">Ligar {{contatos.telefone}}</a>
+      </div>
+      <i class="etiqueta-cod" aria-hidden="true"></i>
+    </div>
+  </aside>
+</div>
+</article>
+{{texto.leiaTambem}}
+
+<nav class="vizinhos" aria-label="Outros textos">{{texto.anterior}}
+  <a href="/blog/"><small>{{blog.todos}}</small><b>Voltar ao blog</b></a>
+</nav>

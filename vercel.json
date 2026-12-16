@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": { "deploymentEnabled": false },
+  "framework": null,
+  "installCommand": "echo Esta pasta e o projeto, e nao o site: quem publica na Vercel e o GitHub Actions, pela receita publicar.yml.",
+  "buildCommand": "echo Nada foi publicado. Na Vercel, desligue o repositorio do projeto em Settings, Git. && exit 1"
+}
